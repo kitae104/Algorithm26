@@ -89,6 +89,8 @@ const REQUIRED_SECTIONS = [
    "사람이 직접 해결해 보기"(sec-hand)는 없애고 핵심 개념에서 바로 시작한다.
    "선수 지식"(sec-prereq)도 없애고 학습 목표 다음에 바로 실제 문제 상황으로 넘어간다. */
 const NO_APPLICATION_LESSONS = new Set(["greedy-algorithms"]);
+/* 10강은 단계별 동작 과정(시각화) 절도 두지 않고 정적 그림으로 설명한다 */
+const NO_STEPS_LESSONS = new Set(["greedy-algorithms"]);
 
 const REMOVED_SECTIONS = ["sec-hand", "sec-prereq"];
 
@@ -124,6 +126,7 @@ for (const lesson of lessons) {
     for (const id of REQUIRED_SECTIONS) {
         /* 10강은 거스름돈·0-1 배낭 두 문제에 집중하므로 실제 데이터 응용 예제 절을 두지 않는다 */
         if (id === "sec-application" && NO_APPLICATION_LESSONS.has(lesson.id)) continue;
+        if (id === "sec-steps" && NO_STEPS_LESSONS.has(lesson.id)) continue;
         if (!html.includes(`id="${id}"`)) fail(`${lesson.path}: 필수 섹션 누락 — ${id}`);
     }
     for (const id of REMOVED_SECTIONS) {
@@ -133,6 +136,7 @@ for (const lesson of lessons) {
         fail(`${lesson.path}: body data-lesson-id가 "${lesson.id}"가 아님`);
     }
     for (const [marker, label] of REQUIRED_MARKERS) {
+        if (marker === "AlgoViz.create" && NO_STEPS_LESSONS.has(lesson.id)) continue;
         if (!html.includes(marker)) fail(`${lesson.path}: ${label}(${marker}) 누락`);
     }
     for (const [marker, label] of FORBIDDEN_MARKERS) {

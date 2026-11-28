@@ -83,8 +83,7 @@
                     <li>학생은 그리디 알고리즘의 선택 기준 세 가지(실현 가능, 최적이라 여겨지는 선택, 번복 불가)를 예를 들어 설명할 수 있다.</li>
                     <li>학생은 거스름돈 주기를 "가장 큰 동전부터" 그리디로 구현하고, 시간 복잡도가 동전 종류 수 m에 비례함을 설명할 수 있다.</li>
                     <li>학생은 12원 동전 반례로 그리디가 최적이 아닐 수 있음을 보이고 완전 탐색 결과와 비교할 수 있다.</li>
-                    <li>학생은 0-1 배낭 채우기를 억지 기법(O(2ⁿ))으로 풀고, 두 가지 그리디 기준(가치 순, 무게당 가치 순)이 모두 최적이 아닌 반례를 제시할 수 있다.</li>
-                    <li>학생은 물건을 쪼갤 수 있는 배낭 문제(빈틈없이 채우기)에서는 무게당 가치 그리디가 최적임을 설명하고 구현할 수 있다.</li>
+                    <li>학생은 0-1 배낭 채우기를 그리디(가치 순, 무게당 가치 순)로 구현하고, 두 기준 모두 최적이 아닌 반례가 있음을 설명할 수 있다.</li>
                 </ul>
             </section>
 
@@ -117,18 +116,10 @@
                 </ul>
 
                 <h3>선택 기준과 설계 전략</h3>
-                <div class="table-scroll">
-                    <table class="data-table">
-                        <thead>
-                            <tr><th scope="col">선택 기준</th><th scope="col">의미</th><th scope="col">거스름돈에서는</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>1. 실현 가능</td><td>선택이 문제의 조건을 어기지 않아야 한다</td><td>거스름돈을 초과하지 않는 동전만 고른다</td></tr>
-                            <tr><td>2. 최적이라 여겨지는 선택</td><td>가능한 선택 중 지금 가장 좋아 보이는 것을 고른다</td><td>액면가가 가장 큰 동전</td></tr>
-                            <tr><td>3. 번복 불가</td><td>한 번 선택하면 나중에 되돌릴 수 없다</td><td>이미 준 동전은 회수하지 않는다</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <figure class="gf-fig">
+                    <svg viewBox="0 0 672 150" role="img" aria-label="그리디 선택 기준 세 가지 — 실현 가능, 최적이라 여겨지는 선택, 번복 불가"><rect class="gf-card" x="10" y="10" width="206" height="128" rx="10"/><circle class="gf-num" cx="36" cy="36" r="14"/><text class="gf-num-t" x="36" y="36">1</text><text class="gf-card-h" x="58" y="41">실현 가능</text><text class="gf-sub" x="24" y="78">조건을 어기지 않는 것만 고른다</text><text class="gf-sub" x="24" y="108">예: 초과하는 동전은 ✗</text><path class="gf-arrow" d="M218 74 l8 -6 m-8 6 l8 6"/><rect class="gf-card" x="232" y="10" width="206" height="128" rx="10"/><circle class="gf-num" cx="258" cy="36" r="14"/><text class="gf-num-t" x="258" y="36">2</text><text class="gf-card-h" x="280" y="41">가장 좋은 선택</text><text class="gf-sub" x="246" y="78">지금 가장 좋아 보이는 것</text><text class="gf-sub" x="246" y="108">예: 액면가가 가장 큰 동전</text><path class="gf-arrow" d="M440 74 l8 -6 m-8 6 l8 6"/><rect class="gf-card" x="454" y="10" width="206" height="128" rx="10"/><circle class="gf-num" cx="480" cy="36" r="14"/><text class="gf-num-t" x="480" y="36">3</text><text class="gf-card-h" x="502" y="41">번복 불가</text><text class="gf-sub" x="468" y="78">나중에 되돌릴 수 없다</text><text class="gf-sub" x="468" y="108">예: 준 동전은 회수 안 함</text></svg>
+                    <figcaption>그리디의 선택 기준 세 가지 — 거스름돈에서는 "남은 금액을 넘지 않는 가장 큰 동전을, 한 번 주면 되돌리지 않고" 고른다</figcaption>
+                </figure>
                 <ol>
                     <li>비어 있는 해 모음으로 시작한다.</li>
                     <li>탐욕적인 기준에 따라 해 모음에 추가할 <strong>다음 해를 선택</strong>한다.</li>
@@ -144,19 +135,12 @@
                     <li><strong>일상 속 그리디:</strong> 1,260원 = 500원×2 + 100원×2 + 50원×1 + 10원×1 = <strong>6개</strong>. 한국 동전은 서로 배수 관계라 이 방법이 <strong>항상 최적</strong>입니다.</li>
                 </ul>
 
-                <h3>그리디가 최적이 아닌 예 — 12원 동전</h3>
-                <p class="lecture-lead">12원짜리 동전이 새로 발행되어 동전이 <strong>{12, 10, 5, 1}</strong>이 되었다고 합시다 — 거스름돈 <strong>16원</strong>은?</p>
-                <div class="table-scroll">
-                    <table class="data-table">
-                        <thead>
-                            <tr><th scope="col">방법</th><th scope="col">선택 과정</th><th scope="col">동전 수</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>그리디 (큰 동전부터)</td><td>12원 1개 → 남은 4원을 1원 4개로</td><td><strong>5개</strong></td></tr>
-                            <tr><td>최적해 (완전 탐색으로 확인)</td><td>10원 1개 + 5원 1개 + 1원 1개</td><td><strong>3개</strong></td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h3>최적인 경우와 아닌 경우 — 한국 동전 vs 12원 동전</h3>
+                <p class="lecture-lead">같은 "큰 동전부터" 방법이라도 동전 체계에 따라 결과가 달라집니다. 12원짜리 동전이 새로 발행되어 <strong>{12, 10, 5, 1}</strong>이 되었다고 하면 거스름돈 <strong>16원</strong>은?</p>
+                <figure class="gf-fig">
+                    <svg viewBox="0 0 660 252" role="img" aria-label="거스름돈 그리디 비교 — 한국 동전에서는 그리디가 최적이고, 12원 동전이 있으면 그리디 5개가 최적 3개보다 많다"><rect class="gf-panel" x="10" y="8" width="310" height="236" rx="10"/><text class="gf-title" x="24" y="32">한국 동전 · 거스름돈 1,260원</text><text class="gf-sub" x="24" y="49">동전: 500 · 100 · 50 · 10 (서로 배수 관계)</text><text class="gf-row" x="24" y="82">그리디 (큰 동전부터)</text><g class="gf-a gf-s1"><circle class="gf-coin" cx="45" cy="112" r="21"/><text class="gf-coin-t" x="45" y="112">500</text></g><g class="gf-a gf-s2"><circle class="gf-coin" cx="93" cy="112" r="21"/><text class="gf-coin-t" x="93" y="112">500</text></g><g class="gf-a gf-s3"><circle class="gf-coin" cx="138" cy="112" r="18"/><text class="gf-coin-t" x="138" y="112">100</text></g><g class="gf-a gf-s4"><circle class="gf-coin" cx="180" cy="112" r="18"/><text class="gf-coin-t" x="180" y="112">100</text></g><g class="gf-a gf-s5"><circle class="gf-coin" cx="220" cy="112" r="16"/><text class="gf-coin-t" x="220" y="112">50</text></g><g class="gf-a gf-s6"><circle class="gf-coin" cx="256" cy="112" r="14"/><text class="gf-coin-t" x="256" y="112">10</text></g><g class="gf-a gf-s6"><text class="gf-count" x="24" y="146">→ 6개</text></g><text class="gf-row" x="24" y="176">최적 (모든 경우 비교)</text><g class="gf-a gf-s7"><text class="gf-count" x="24" y="200">→ 6개 (그리디와 같음)</text></g><g class="gf-a gf-s9"><text class="gf-good" x="24" y="232">✓ 그리디 = 최적</text></g><rect class="gf-panel" x="340" y="8" width="310" height="236" rx="10"/><text class="gf-title" x="354" y="32">12원 동전이 있다면 · 거스름돈 16원</text><text class="gf-sub" x="354" y="49">동전: 12 · 10 · 5 · 1 (배수 관계가 깨짐)</text><text class="gf-row" x="354" y="82">그리디 (큰 동전부터)</text><g class="gf-a gf-s1"><circle class="gf-coin" cx="373" cy="112" r="19"/><text class="gf-coin-t" x="373" y="112">12</text></g><g class="gf-a gf-s2"><circle class="gf-coin" cx="410" cy="112" r="12"/><text class="gf-coin-t" x="410" y="112">1</text></g><g class="gf-a gf-s3"><circle class="gf-coin" cx="440" cy="112" r="12"/><text class="gf-coin-t" x="440" y="112">1</text></g><g class="gf-a gf-s4"><circle class="gf-coin" cx="470" cy="112" r="12"/><text class="gf-coin-t" x="470" y="112">1</text></g><g class="gf-a gf-s5"><circle class="gf-coin" cx="500" cy="112" r="12"/><text class="gf-coin-t" x="500" y="112">1</text></g><g class="gf-a gf-s5"><text class="gf-count" x="354" y="146">→ 5개</text></g><text class="gf-row" x="354" y="176">최적 (모든 경우 비교)</text><g class="gf-a gf-s6"><circle class="gf-coin" cx="371" cy="206" r="17"/><text class="gf-coin-t" x="371" y="206">10</text></g><g class="gf-a gf-s7"><circle class="gf-coin" cx="409" cy="206" r="15"/><text class="gf-coin-t" x="409" y="206">5</text></g><g class="gf-a gf-s8"><circle class="gf-coin" cx="442" cy="206" r="12"/><text class="gf-coin-t" x="442" y="206">1</text></g><g class="gf-a gf-s8"><text class="gf-count" x="490" y="206">→ 3개</text></g><g class="gf-a gf-s9"><text class="gf-bad" x="354" y="236">✗ 그리디 5개 &gt; 최적 3개</text></g></svg>
+                    <figcaption>왼쪽: 배수 관계인 한국 동전은 그리디가 최적 (6개) · 오른쪽: 12원 동전이 있으면 그리디 5개, 최적 3개 (10 + 5 + 1)</figcaption>
+                </figure>
                 <div class="note-box note-box--warn">
                     <span class="note-box__title">실패의 원인</span>
                     <ul>
@@ -167,53 +151,30 @@
                 </div>
 
                 <h3>문제 2 — 0-1 배낭 채우기</h3>
+                <p class="lecture-lead">소풍 가방에 <strong>10kg까지만</strong> 담을 수 있습니다. 물건마다 "얼마나 소중한지"를 점수로 매겼을 때, <strong>점수 합이 가장 큰 조합</strong>을 고르는 문제입니다. 물건은 <strong>수박(8kg · 10점), 도시락(5kg · 7점), 과자(5kg · 7점)</strong>입니다.</p>
                 <ul>
-                    <li>n개의 물건(무게 w<sub>i</sub>, 가치 v<sub>i</sub>)과 용량 W인 배낭이 있을 때, <strong>용량을 넘지 않으면서 가치의 합이 최대</strong>가 되는 물건들을 고르는 문제</li>
-                    <li><strong>"0-1"</strong>의 뜻: 각 물건은 <strong>통째로 담거나(1) 안 담거나(0)</strong> 둘 중 하나 — 잘라 담을 수 없음</li>
-                    <li><strong>억지 기법:</strong> 모든 부분집합을 확인해 무게가 W 이하인 것 중 가치가 가장 큰 것을 찾음 — 부분집합이 2ⁿ개이므로 <code>O(2ⁿ)</code>. 정확하지만 n이 커지면 불가능</li>
-                    <li>그래서 그리디를 시도해 봅니다 — 어떤 기준으로 물건을 고르면 될까?</li>
+                    <li><strong>"0-1"의 뜻:</strong> 각 물건은 <strong>통째로 담거나(1) 안 담거나(0)</strong> 둘 중 하나 — 수박을 반만 담을 수는 없음</li>
+                    <li><strong>모든 경우를 따져 보면:</strong> 물건 3개는 2 × 2 × 2 = 8가지뿐이라 전부 확인할 수 있고, 정답은 <strong>도시락 + 과자 = 14점</strong>. 하지만 물건이 n개면 2ⁿ가지라 30개만 돼도 10억 가지가 넘음 → 그래서 그리디를 시도</li>
+                    <li><strong>그리디 ① "점수가 가장 높은 물건부터":</strong> 수박(10점)을 먼저 담으면 8kg이 차서 남은 2kg에는 아무것도 못 넣어 <strong>10점</strong></li>
+                    <li><strong>그리디 ② "무게당 점수가 높은 물건부터"</strong> (1kg당 점수 = 점수 ÷ 무게): 도시락·과자(1.4) → 수박(1.25) 순이라 <strong>14점</strong></li>
                 </ul>
-                <p><strong>데이터 A</strong> (배낭 W = 30g)와 <strong>데이터 B</strong> (배낭 W = 30g)</p>
-                <div class="table-scroll">
-                    <table class="data-table">
-                        <thead>
-                            <tr><th scope="col">물건</th><th scope="col">A 무게(g)</th><th scope="col">A 가치(원)</th><th scope="col">B 무게(g)</th><th scope="col">B 가치(원)</th><th scope="col">B 무게당 가치(원/g)</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>물건 1</td><td>25</td><td>10</td><td>5</td><td>50</td><td>10</td></tr>
-                            <tr><td>물건 2</td><td>10</td><td>9</td><td>10</td><td>60</td><td>6</td></tr>
-                            <tr><td>물건 3</td><td>10</td><td>9</td><td>20</td><td>140</td><td>7</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div class="table-scroll">
-                    <table class="data-table">
-                        <thead>
-                            <tr><th scope="col">그리디 기준</th><th scope="col">데이터 A</th><th scope="col">데이터 B</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>① 가장 비싼 물건부터</td><td>물건1 → 25g, <strong>10원</strong> ✗</td><td>물건3 + 물건2 → 30g, 200원 ✓</td></tr>
-                            <tr><td>② 무게당 가치가 가장 높은 물건부터</td><td>물건2 + 물건3 → 20g, 18원 ✓</td><td>물건1 + 물건3 → 25g, <strong>190원</strong> ✗</td></tr>
-                            <tr><td>최적해 (완전 탐색)</td><td>물건2 + 물건3 → <strong>18원</strong></td><td>물건2 + 물건3 → <strong>200원</strong></td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <figure class="gf-fig">
+                    <svg viewBox="0 0 660 278" role="img" aria-label="소풍 가방(용량 10) — 가치 순 그리디는 10점으로 최적(14점)을 놓치고, 무게당 가치 순 그리디는 14점으로 최적"><rect class="gf-panel" x="10" y="8" width="310" height="262" rx="10"/><text class="gf-title" x="24" y="32">① 가치가 높은 물건부터</text><text class="gf-sub" x="24" y="49">순서: 수박(10) → 도시락(7) → 과자(7)</text><text class="gf-note" x="35" y="78">배낭 용량 10</text><rect class="gf-bag" x="35" y="128" width="260" height="46" rx="6"/><g class="gf-a gf-s1"><rect class="gf-item" x="35.0" y="128" width="208.0" height="46" rx="6"/><text class="gf-it" x="139.0" y="148">수박</text><text class="gf-it-s" x="139.0" y="164">무게8·가치10</text></g><g class="gf-a gf-s2"><rect class="gf-item gf-item--no" x="35" y="86" width="130.0" height="34" rx="6"/><text class="gf-it" x="100.0" y="107">✗ 도시락</text></g><g class="gf-a gf-s2"><text class="gf-note" x="295" y="78" text-anchor="end">안 들어가서 건너뜀</text></g><g class="gf-a gf-s3"><rect class="gf-item gf-item--no" x="171.0" y="86" width="130.0" height="34" rx="6"/><text class="gf-it" x="236.0" y="107">✗ 과자</text></g><g class="gf-a gf-s4"><rect class="gf-waste" x="243.0" y="128" width="52.0" height="46" rx="6"/><text class="gf-it-s" x="269.0" y="155">낭비 2</text></g><g class="gf-a gf-s5"><text class="gf-count" x="35" y="200">가치 합 10</text></g><g class="gf-a gf-s9"><text class="gf-bad" x="35" y="236">✗ 최적은 14점 — 그리디가 놓침</text></g><rect class="gf-panel" x="340" y="8" width="310" height="262" rx="10"/><text class="gf-title" x="354" y="32">② 무게당 가치가 높은 물건부터</text><text class="gf-sub" x="354" y="49">순서: 도시락(1.4) → 과자(1.4) → 수박(1.25)</text><text class="gf-note" x="365" y="78">배낭 용량 10</text><rect class="gf-bag" x="365" y="128" width="260" height="46" rx="6"/><g class="gf-a gf-s1"><rect class="gf-item" x="365.0" y="128" width="130.0" height="46" rx="6"/><text class="gf-it" x="430.0" y="148">도시락</text><text class="gf-it-s" x="430.0" y="164">무게5·가치7</text></g><g class="gf-a gf-s2"><rect class="gf-item" x="495.0" y="128" width="130.0" height="46" rx="6"/><text class="gf-it" x="560.0" y="148">과자</text><text class="gf-it-s" x="560.0" y="164">무게5·가치7</text></g><g class="gf-a gf-s3"><rect class="gf-item gf-item--no" x="365" y="86" width="208.0" height="34" rx="6"/><text class="gf-it" x="469.0" y="107">✗ 수박</text></g><g class="gf-a gf-s3"><text class="gf-note" x="625" y="78" text-anchor="end">안 들어가서 건너뜀</text></g><g class="gf-a gf-s5"><text class="gf-count" x="365" y="200">가치 합 14</text></g><g class="gf-a gf-s9"><text class="gf-good" x="365" y="236">✓ 최적 (14점)</text></g></svg>
+                    <figcaption>소풍 가방(용량 10) — ①은 수박을 먼저 담아 10점에 그치고(✗), ②는 도시락 + 과자로 최적 14점(✓). 초록 = 담음, 붉은 점선 = 안 들어가서 건너뜀</figcaption>
+                </figure>
+                <p>그렇다면 ②가 항상 맞을까요? <strong>데이터 B</strong> — 물건1(무게 5, 가치 50), 물건2(10, 60), 물건3(20, 140), 배낭 용량 30 — 에서는 결과가 <strong>거꾸로</strong> 뒤집힙니다.</p>
+                <figure class="gf-fig">
+                    <svg viewBox="0 0 660 278" role="img" aria-label="데이터 B(용량 30) — 가치 순 그리디는 200으로 최적이고, 무게당 가치 순 그리디는 190으로 최적(200)을 놓친다"><rect class="gf-panel" x="10" y="8" width="310" height="262" rx="10"/><text class="gf-title" x="24" y="32">① 가치가 높은 물건부터</text><text class="gf-sub" x="24" y="49">순서: 물건3(140) → 물건2(60) → 물건1(50)</text><text class="gf-note" x="35" y="78">배낭 용량 30</text><rect class="gf-bag" x="35" y="128" width="260" height="46" rx="6"/><g class="gf-a gf-s1"><rect class="gf-item" x="35.0" y="128" width="173.3" height="46" rx="6"/><text class="gf-it" x="121.7" y="148">물건3</text><text class="gf-it-s" x="121.7" y="164">무게20·가치140</text></g><g class="gf-a gf-s2"><rect class="gf-item" x="208.3" y="128" width="86.7" height="46" rx="6"/><text class="gf-it" x="251.6" y="148">물건2</text><text class="gf-it-s" x="251.6" y="164">무게10·가치60</text></g><g class="gf-a gf-s3"><rect class="gf-item gf-item--no" x="35" y="86" width="43.3" height="34" rx="6"/><text class="gf-it" x="56.7" y="107">✗ 물건1</text></g><g class="gf-a gf-s3"><text class="gf-note" x="295" y="78" text-anchor="end">안 들어가서 건너뜀</text></g><g class="gf-a gf-s5"><text class="gf-count" x="35" y="200">가치 합 200</text></g><g class="gf-a gf-s9"><text class="gf-good" x="35" y="236">✓ 최적 (200)</text></g><rect class="gf-panel" x="340" y="8" width="310" height="262" rx="10"/><text class="gf-title" x="354" y="32">② 무게당 가치가 높은 물건부터</text><text class="gf-sub" x="354" y="49">순서: 물건1(10) → 물건3(7) → 물건2(6)</text><text class="gf-note" x="365" y="78">배낭 용량 30</text><rect class="gf-bag" x="365" y="128" width="260" height="46" rx="6"/><g class="gf-a gf-s1"><rect class="gf-item" x="365.0" y="128" width="43.3" height="46" rx="6"/><text class="gf-it" x="386.7" y="148">물건1</text><text class="gf-it-s" x="386.7" y="164">무게5·가치50</text></g><g class="gf-a gf-s2"><rect class="gf-item" x="408.3" y="128" width="173.3" height="46" rx="6"/><text class="gf-it" x="495.0" y="148">물건3</text><text class="gf-it-s" x="495.0" y="164">무게20·가치140</text></g><g class="gf-a gf-s3"><rect class="gf-item gf-item--no" x="365" y="86" width="86.7" height="34" rx="6"/><text class="gf-it" x="408.3" y="107">✗ 물건2</text></g><g class="gf-a gf-s3"><text class="gf-note" x="625" y="78" text-anchor="end">안 들어가서 건너뜀</text></g><g class="gf-a gf-s4"><rect class="gf-waste" x="581.7" y="128" width="43.3" height="46" rx="6"/><text class="gf-it-s" x="603.4" y="155">낭비 5</text></g><g class="gf-a gf-s5"><text class="gf-count" x="365" y="200">가치 합 190</text></g><g class="gf-a gf-s9"><text class="gf-bad" x="365" y="236">✗ 최적은 200 — 그리디가 놓침</text></g></svg>
+                    <figcaption>데이터 B(용량 30) — ①은 물건3 + 물건2로 최적 200(✓), ②는 물건1 + 물건3으로 190에 그치고 용량 5가 낭비됨(✗)</figcaption>
+                </figure>
                 <div class="note-box note-box--warn">
                     <span class="note-box__title">0-1 배낭은 어느 기준을 써도 반례가 있다</span>
                     <ul>
-                        <li>① 비싼 순은 데이터 A에서 실패, ② 무게당 가치 순은 데이터 B에서 실패 — 한 기준이 한 데이터에서 맞는다고 <strong>그 기준이 옳은 것은 아님</strong></li>
-                        <li>실패 이유: 물건을 <strong>통째로만</strong> 담아야 해서, 데이터 B에서는 5g의 빈 공간이 그대로 낭비됨</li>
+                        <li>①은 소풍 가방에서, ②는 데이터 B에서 실패 — 한 기준이 한 데이터에서 맞는다고 <strong>그 기준이 옳은 것은 아님</strong></li>
+                        <li>실패 이유: 물건을 <strong>통째로만</strong> 담아야 해서 남는 용량이 그대로 낭비됨 (그림의 붉은 점선 칸)</li>
                         <li>그래서 0-1 배낭은 그리디로 최적을 보장할 수 없는 문제 — 11강의 동적 계획법이 맡는 영역</li>
                     </ul>
                 </div>
-
-                <h3>물건을 쪼갤 수 있다면 — 배낭 빈틈없이 채우기</h3>
-                <ul>
-                    <li>물건의 <strong>일부분을 잘라서</strong> 담을 수 있다면, <strong>무게당 가치가 높은 물건부터</strong> 담는 그리디가 <strong>최적</strong>임</li>
-                    <li>데이터 B: 물건1(5g) + 물건3(20g) + 물건2의 ½(5g) = 30g → 50 + 140 + 30 = <strong>220원</strong> (0-1의 최적 200원보다 큼)</li>
-                    <li>이유: 용량이 남으면 다음으로 가치 효율이 좋은 물건을 <strong>잘라서라도 채우므로</strong> 낭비되는 공간이 없음</li>
-                    <li><em>같은 "배낭"이라도 쪼갤 수 있느냐에 따라 그리디가 최적이기도, 아니기도 함 — 문제의 조건이 전략의 정답 여부를 결정</em></li>
-                </ul>
 
                 <div class="note-box note-box--tip">
                     <span class="note-box__title">그리디를 써도 되는지 — 한 줄 판별법</span>
@@ -221,17 +182,9 @@
                 </div>
             </section>
 
-            <!-- 5. 단계별 동작 과정 -->
-            <section class="lesson-section" id="sec-steps" aria-labelledby="h-steps">
-                <h2 id="h-steps" data-toc-label="단계별 동작 과정"><span class="section-no">05</span>단계별 동작 과정</h2>
-                <p class="lecture-lead">거스름돈 <strong>1,260원</strong>을 그리디가 처리하는 모습을 단계별로 봅니다. 큰 동전부터 차례로 검토합니다. 검토 중 = <strong>파란색(현재)</strong>, 사용 확정 = <strong>초록색 "✓"</strong>, 너무 커서 쓸 수 없음 = <strong>붉은색 "✗"</strong>. <strong>다음 단계 ▶</strong> 버튼으로 진행하세요. <strong>"새 데이터"</strong> 버튼을 누르면 12원 동전이 있는 <strong>16원 반례</strong>와 한국 동전의 <strong>무작위 금액</strong>이 번갈아 나옵니다 — 반례에서 그리디가 최적과 어떻게 달라지는지 확인해 보세요.</p>
-                <div id="viz-coin" aria-label="거스름돈 주기 그리디 — 큰 동전부터 검토하며 개수를 확정하는 과정 시각화"></div>
-                <p><em>한국 동전에서는 동전 4종류를 각각 딱 한 번씩만 검토하고 절대 되돌아가지 않으며, 이 시각화의 순서는 07 실습 코드의 <code>greedyChange</code> 실행 결과와 정확히 일치합니다.</em></p>
-            </section>
-
-            <!-- 6. 의사코드 -->
+            <!-- 5. 의사코드 -->
             <section class="lesson-section" id="sec-pseudo" aria-labelledby="h-pseudo">
-                <h2 id="h-pseudo" data-toc-label="의사코드"><span class="section-no">06</span>의사코드</h2>
+                <h2 id="h-pseudo" data-toc-label="의사코드"><span class="section-no">05</span>의사코드</h2>
                 <p class="lecture-lead">코드를 쓰기 전에 그리디 알고리즘의 절차를 언어 중립적으로 정리합니다.</p>
                 <ul>
                     <li>의사코드 = 특정 언어 문법 대신 <strong>우리말에 가까운 문장</strong>으로 알고리즘의 순서를 적은 것</li>
@@ -279,39 +232,17 @@
     cV를 반환한다                                       // 최적이라는 보장은 없다!</code></pre>
                 </article>
 
-                <h3>배낭 빈틈없이 채우기 (Fractional Knapsack)</h3>
-                <article class="code-card">
-                    <header class="code-card__header">
-                        <div class="code-card__info">
-                            <span class="code-card__language">Pseudo</span>
-                            <strong class="code-card__filename">배낭 빈틈없이 채우기</strong>
-                        </div>
-                        <button type="button" class="copy-code-button" data-copy-target="code-pseudo-fractional" aria-label="배낭 빈틈없이 채우기 의사코드 복사">코드 복사</button>
-                    </header>
-                    <pre><code id="code-pseudo-fractional">알고리즘 FractionalKnapsack(items, W)
-    items를 무게당 가치(value ÷ weight) 내림차순으로 정렬한다
-    cW ← 0
-    cV ← 0
-    items의 각 물건 x에 대해 순서대로:
-        만약 cW + x.weight ≤ W 이면:
-            x를 통째로 담는다: cW ← cW + x.weight, cV ← cV + x.value
-        아니면:
-            cV ← cV + x.value × (W − cW) ÷ x.weight     // 남은 용량만큼만 잘라서 담는다
-            반복을 끝낸다                               // 배낭이 가득 찼다
-    cV를 반환한다                                       // 이 문제에서는 최적!</code></pre>
-                </article>
-
-                <p><strong>세 알고리즘 비교</strong></p>
+                <p><strong>두 알고리즘 비교</strong></p>
                 <ul>
-                    <li>모두 구조가 같음: <strong>최선의 순서를 만들고(내림차순) → 앞에서부터 선택한다</strong></li>
-                    <li>0-1 배낭과 빈틈없이 채우기의 차이는 <strong>"안 들어갈 때 건너뛰느냐, 잘라 담느냐"</strong> 단 하나 — 이 한 줄이 최적 보장 여부를 가름</li>
+                    <li>구조가 같음: <strong>최선의 순서를 만들고(내림차순) → 앞에서부터 실현 가능하면 선택한다</strong></li>
+                    <li>거스름돈은 "남은 금액보다 큰 동전은 쓰지 않음", 배낭은 "남은 용량에 안 들어가는 물건은 건너뜀" — 둘 다 <strong>선택 기준 1(실현 가능)</strong>을 지키는 부분</li>
                 </ul>
             </section>
 
-            <!-- 7. 실습 코드 -->
+            <!-- 6. 실습 코드 -->
             <section class="lesson-section" id="sec-complete" aria-labelledby="h-complete">
-                <h2 id="h-complete" data-toc-label="실습 코드"><span class="section-no">07</span>실습 코드</h2>
-                <p class="lecture-lead">의사코드(06)를 Java로 옮깁니다. 거스름돈과 0-1 배낭, 두 문제에서 <strong>"그리디의 답 vs 완전 탐색의 답"</strong>을 나란히 비교하는 프로그램입니다.</p>
+                <h2 id="h-complete" data-toc-label="실습 코드"><span class="section-no">06</span>실습 코드</h2>
+                <p class="lecture-lead">의사코드(05)를 Java로 옮깁니다. <strong>거스름돈</strong>은 그리디의 답을 완전 탐색과 비교하고, <strong>0-1 배낭</strong>은 두 가지 그리디 기준을 같은 코드로 실험합니다.</p>
                 <h3>거스름돈 주기</h3>
                 <ul>
                     <li><code>greedyChange</code>: 나눗셈(<code>/</code>)으로 "이 동전을 최대 몇 개 쓸 수 있는가"를, 나머지(<code>%</code>)로 "남은 금액"을 계산 — 반복문 하나가 그리디 선택 그 자체</li>
@@ -403,9 +334,8 @@
 
                 <h3>0-1 배낭 채우기</h3>
                 <ul>
-                    <li><code>greedyPack</code>: 기준(가치 / 무게당 가치)을 <code>byRatio</code>로 바꿔 가며 같은 코드로 두 그리디를 실험 — <code>if (totalWeight + item.weight &lt;= capacity)</code> 한 줄이 "실현 가능한 선택만 확정"하는 부분</li>
-                    <li><code>bruteForce</code>: 정수 <code>mask</code>의 각 비트를 "i번 물건을 담는가"로 보고 0부터 2ⁿ−1까지 <strong>모든 부분집합</strong>을 만들어 확인 — O(2ⁿ)</li>
-                    <li><code>fractionalPack</code>: 안 들어가는 물건을 <strong>잘라서 담고</strong> 끝냄 — 0-1 버전과 달라지는 부분은 <code>else</code> 블록뿐</li>
+                    <li><code>greedyPack</code>: 기준(가치 / 무게당 가치)을 <code>byRatio</code>로 바꿔 가며 같은 코드로 두 그리디를 실험</li>
+                    <li><code>if (totalWeight + item.weight &lt;= capacity)</code> 한 줄이 "실현 가능한 선택만 확정"하는 부분 — 안 들어가면 <strong>그 물건만 건너뛰고</strong> 다음 물건을 계속 검토</li>
                 </ul>
                 <article class="code-card">
                     <header class="code-card__header">
@@ -473,90 +403,35 @@ public class Item {
                 totalValue += item.value;
             }
         }
-        System.out.println(picked + "→ " + totalWeight + "g, " + totalValue + "원");
-        return totalValue;
-    }
-
-    /** 억지 기법: 모든 부분집합(2^n개)을 만들어 보고 가장 가치가 큰 것을 고른다. */
-    static int bruteForce(Item[] items, int capacity) {
-        int n = items.length;
-        int bestValue = 0;
-        int bestMask = 0;
-
-        for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++) {      // mask의 i번째 비트 = i번 물건을 담는가
-            int weight = 0;
-            int value = 0;
-            for (int i = 0; i &lt; n; i++) {
-                if ((mask &amp; (1 &lt;&lt; i)) != 0) {
-                    weight += items[i].weight;
-                    value += items[i].value;
-                }
-            }
-            if (weight &lt;= capacity &amp;&amp; value &gt; bestValue) {
-                bestValue = value;
-                bestMask = mask;
-            }
-        }
-
-        String picked = "";
-        for (int i = 0; i &lt; n; i++) {
-            if ((bestMask &amp; (1 &lt;&lt; i)) != 0) {
-                picked += items[i].name + " ";
-            }
-        }
-        System.out.println(picked + "→ " + bestValue + "원");
-        return bestValue;
-    }
-
-    /** 배낭 빈틈없이 채우기: 물건을 쪼갤 수 있으면 무게당 가치 순 그리디가 최적이다. */
-    static double fractionalPack(Item[] items, int capacity) {
-        double totalValue = 0;
-        int remaining = capacity;
-
-        for (Item item : sortDesc(items, true)) {
-            if (item.weight &lt;= remaining) {
-                totalValue += item.value;
-                remaining -= item.weight;
-            } else {
-                totalValue += item.value * ((double) remaining / item.weight);   // 일부만 담는다
-                break;
-            }
-        }
-        System.out.println("→ " + totalValue + "원");
+        System.out.println(picked + "→ 무게 " + totalWeight + ", 가치 " + totalValue);
         return totalValue;
     }
 
     public static void main(String[] args) {
-        // 데이터 A: "가장 비싼 물건부터" 담으면 실패하는 예
-        Item[] a = {
-            new Item("물건1", 25, 10),
-            new Item("물건2", 10, 9),
-            new Item("물건3", 10, 9)
+        // 데이터 A: 소풍 가방 — "가치가 높은 물건부터" 담으면 실패하는 예 (최적: 도시락 + 과자 = 14)
+        Item[] picnic = {
+            new Item("수박", 8, 10),
+            new Item("도시락", 5, 7),
+            new Item("과자", 5, 7)
         };
-        System.out.println("== 데이터 A (배낭 30g) ==");
+        System.out.println("== 소풍 가방 (용량 10) ==");
         System.out.print("가치 순 그리디       : ");
-        greedyPack(a, 30, false);
+        greedyPack(picnic, 10, false);
         System.out.print("무게당 가치 순 그리디: ");
-        greedyPack(a, 30, true);
-        System.out.print("완전 탐색(최적)      : ");
-        bruteForce(a, 30);
+        greedyPack(picnic, 10, true);
 
-        // 데이터 B: "무게당 가치가 높은 물건부터" 담아도 실패하는 예
+        // 데이터 B: "무게당 가치가 높은 물건부터" 담아도 실패하는 예 (최적: 물건2 + 물건3 = 200)
         Item[] b = {
             new Item("물건1", 5, 50),
             new Item("물건2", 10, 60),
             new Item("물건3", 20, 140)
         };
         System.out.println();
-        System.out.println("== 데이터 B (배낭 30g) ==");
+        System.out.println("== 데이터 B (용량 30) ==");
         System.out.print("가치 순 그리디       : ");
         greedyPack(b, 30, false);
         System.out.print("무게당 가치 순 그리디: ");
         greedyPack(b, 30, true);
-        System.out.print("완전 탐색(최적)      : ");
-        bruteForce(b, 30);
-        System.out.print("쪼갤 수 있다면(분할) : ");
-        fractionalPack(b, 30);
     }
 }</code></pre>
                 </article>
@@ -568,29 +443,26 @@ public class Item {
                         </div>
                         <button type="button" class="copy-code-button" data-copy-target="out-complete-knap" aria-label="배낭 실행 결과 복사">복사</button>
                     </header>
-                    <pre><code id="out-complete-knap">== 데이터 A (배낭 30g) ==
-가치 순 그리디       : 물건1 → 25g, 10원
-무게당 가치 순 그리디: 물건2 물건3 → 20g, 18원
-완전 탐색(최적)      : 물건2 물건3 → 18원
+                    <pre><code id="out-complete-knap">== 소풍 가방 (용량 10) ==
+가치 순 그리디       : 수박 → 무게 8, 가치 10
+무게당 가치 순 그리디: 도시락 과자 → 무게 10, 가치 14
 
-== 데이터 B (배낭 30g) ==
-가치 순 그리디       : 물건3 물건2 → 30g, 200원
-무게당 가치 순 그리디: 물건1 물건3 → 25g, 190원
-완전 탐색(최적)      : 물건2 물건3 → 200원
-쪼갤 수 있다면(분할) : → 220.0원</code></pre>
+== 데이터 B (용량 30) ==
+가치 순 그리디       : 물건3 물건2 → 무게 30, 가치 200
+무게당 가치 순 그리디: 물건1 물건3 → 무게 25, 가치 190</code></pre>
                 </article>
                 <div class="note-box note-box--warn">
                     <span class="note-box__title">주의 — 한 데이터에서 맞았다고 믿으면 안 됩니다</span>
                     <ul>
-                        <li><em>무게당 가치 순 그리디는 데이터 A에서 최적이었지만 데이터 B에서는 틀림 — <strong>반례는 하나면 충분</strong></em></li>
-                        <li>억지 기법(<code>bruteForce</code>)이 최적을 보장하지만 O(2ⁿ) — 물건이 30개면 부분집합이 10억 개가 넘음</li>
+                        <li><em>무게당 가치 순 그리디는 소풍 가방에서 최적(14)이었지만 데이터 B에서는 190으로 최적(200)에 못 미침 — <strong>반례는 하나면 충분</strong></em></li>
+                        <li>가치 순 그리디는 반대로 소풍 가방에서 틀리고 데이터 B에서 맞음 — 두 기준 모두 "항상 맞는" 기준이 아님</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 8. 잘못된 코드와 오류 찾기 -->
+            <!-- 7. 잘못된 코드와 오류 찾기 -->
             <section class="lesson-section" id="sec-bugs" aria-labelledby="h-bugs">
-                <h2 id="h-bugs" data-toc-label="잘못된 코드와 오류 찾기"><span class="section-no">08</span>잘못된 코드와 오류 찾기</h2>
+                <h2 id="h-bugs" data-toc-label="잘못된 코드와 오류 찾기"><span class="section-no">07</span>잘못된 코드와 오류 찾기</h2>
                 <p class="lecture-lead">그리디에서 초보자가 자주 만드는 오류 두 가지 — 두 코드 모두 <strong>컴파일되고 그럴듯한 답을 출력하지만 틀렸습니다</strong>. 그리디의 오류는 예외가 아니라 "조용히 손해 보는 답"으로 나타나기 때문에 더 위험합니다. 먼저 코드를 읽고 무엇이 잘못됐는지 생각한 뒤 해설을 여세요.</p>
 
                 <article class="bug-card">
@@ -689,7 +561,7 @@ public class Item {
                                 <ul>
                                     <li><strong>발생하는 문제:</strong> 실행하면 <code>배낭 20g → 총 가치 50원</code>이 출력됨 — 같은 기준의 올바른 그리디는 110원(물건1 + 물건2)</li>
                                     <li><strong>원인:</strong> 물건1(5g)을 담은 뒤 물건3(20g)이 안 들어가자 <code>break</code>로 반복을 끝냄. 하지만 뒤에 남은 물건2(10g)는 <strong>들어갈 수 있었는데</strong> 검토조차 못 함. 안 들어가는 물건은 <strong>그 물건만 건너뛰는 것</strong>이지 담기를 끝내는 것이 아님</li>
-                                    <li><strong>수정 방법:</strong> <code>else { break; }</code>를 없애고 다음 물건으로 넘어감(<code>continue</code>와 같은 효과). 단, <strong>배낭 빈틈없이 채우기</strong>에서는 잘라 담은 뒤 끝내는 <code>break</code>가 맞음 — 문제 조건에 따라 달라짐</li>
+                                    <li><strong>수정 방법:</strong> <code>else { break; }</code>를 없애고 다음 물건으로 넘어감(<code>continue</code>와 같은 효과).</li>
                                 </ul>
                                 <pre class="quiz-code">if (totalWeight + item.weight &lt;= capacity) {
     totalWeight += item.weight;
@@ -702,9 +574,9 @@ public class Item {
                 </article>
             </section>
 
-            <!-- 9. 복잡도 및 특성 분석 -->
+            <!-- 8. 복잡도 및 특성 분석 -->
             <section class="lesson-section" id="sec-complexity" aria-labelledby="h-complexity">
-                <h2 id="h-complexity" data-toc-label="복잡도 및 특성 분석"><span class="section-no">09</span>복잡도 및 특성 분석</h2>
+                <h2 id="h-complexity" data-toc-label="복잡도 및 특성 분석"><span class="section-no">08</span>복잡도 및 특성 분석</h2>
                 <p class="lecture-lead">복잡도 = <strong>"데이터가 많아지면 일이 얼마나 늘어나는가?"</strong> 초 단위 시간이 아니라 <strong>"몇 번 하는가"</strong>만 세어 봅니다.</p>
 
                 <h3>시간 복잡도 — 얼마나 오래 걸리는가?</h3>
@@ -715,14 +587,13 @@ public class Item {
                         </thead>
                         <tbody>
                             <tr><td>거스름돈 그리디</td><td><code>Θ(m)</code></td><td>m = 동전 종류 수. 동전마다 나눗셈 한 번 — 1,260원이든 126만 원이든 한국 동전 4종류면 딱 4번</td></tr>
-                            <tr><td>0-1 배낭 — 억지 기법</td><td><code>O(2ⁿ)</code></td><td>물건이 30개면 부분집합이 10억 개 이상 — 정확하지만 현실적으로 불가능</td></tr>
                             <tr><td>0-1 배낭 — 그리디 (정렬 + 순회)</td><td><code>Θ(n log n)</code></td><td>정렬이 전체 시간을 결정, 순회는 n번 — 빠르지만 <strong>최적 보장 없음</strong></td></tr>
-                            <tr><td>배낭 빈틈없이 채우기 — 그리디</td><td><code>Θ(n log n)</code></td><td>빠르고 <strong>최적</strong> (정렬 Θ(n log n) + 순회 Θ(n))</td></tr>
+                            <tr><td>(비교용) 0-1 배낭 — 모든 조합 확인</td><td><code>O(2ⁿ)</code></td><td>물건이 30개면 부분집합이 10억 개 이상 — 정확하지만 현실적으로 불가능</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <ul>
-                    <li>07 실습 코드의 정렬은 4강 삽입 정렬(O(n²))이라 이 부분은 <code>Arrays.sort</code>로 바꾸면 O(n log n)까지 줄어듦</li>
+                    <li>06 실습 코드의 정렬은 4강 삽입 정렬(O(n²))이라 이 부분은 <code>Arrays.sort</code>로 바꾸면 O(n log n)까지 줄어듦</li>
                     <li>그리디 선택 부분은 각 물건을 <strong>한 번씩만</strong> 보고 되돌아가지 않으므로 <code>O(n)</code></li>
                 </ul>
 
@@ -735,15 +606,15 @@ public class Item {
                     <span class="note-box__title">한 줄 정리 — 빠른 것은 확실, 맞는지는 문제가 결정</span>
                     <ul>
                         <li>그리디는 <strong>정렬 한 번 + 한 번 훑기</strong>로 끝나 빠르지만, 번복이 없어 기준이 틀리면 만회할 수 없음</li>
-                        <li>같은 코드가 한국 동전에서는 최적, 12원 동전(16원)에서는 오답 / 같은 "배낭"이라도 쪼갤 수 있으면 최적, 통째로만 담으면 오답</li>
+                        <li>같은 코드가 한국 동전에서는 최적, 12원 동전(16원)에서는 오답 / 같은 배낭 그리디가 소풍 가방에서는 맞고 데이터 B에서는 틀림</li>
                         <li>정답이 보장되지 않는 문제는 11강의 동적 계획법으로</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 10. 확인 퀴즈 -->
+            <!-- 9. 확인 퀴즈 -->
             <section class="lesson-section lesson-section--quiz" id="sec-quiz" aria-labelledby="h-quiz">
-                <h2 id="h-quiz" data-toc-label="확인 퀴즈"><span class="section-no">10</span>확인 퀴즈</h2>
+                <h2 id="h-quiz" data-toc-label="확인 퀴즈"><span class="section-no">09</span>확인 퀴즈</h2>
                 <div id="quiz-root"></div>
             </section>
 
@@ -752,9 +623,9 @@ public class Item {
                 <p>지금까지 배운 내용을 직접 코드로 적용해 보는 과제입니다. 두 과제로 구성되며, 각 과제의 정답은 이 강의를 완료로 표시해야 열립니다.</p>
             </div>
 
-            <!-- 11. 따라 하기 실습 -->
+            <!-- 10. 따라 하기 실습 -->
             <section class="lesson-section lesson-section--assignment" id="sec-practice" aria-labelledby="h-practice">
-                <h2 id="h-practice" data-toc-label="따라 하기 실습"><span class="section-no">11</span>따라 하기 실습</h2>
+                <h2 id="h-practice" data-toc-label="따라 하기 실습"><span class="section-no">10</span>따라 하기 실습</h2>
 
                 <h3>실습 1 — 반례 실험</h3>
                 <p>
@@ -766,9 +637,9 @@ public class Item {
 
                 <h3>실습 2 — 데이터 변경</h3>
                 <p>
-                    <code>KnapsackComplete.java</code>의 <strong>데이터 B</strong>에서 배낭 용량을 30g에서 <strong>25g</strong>으로 바꿔 보세요
-                    (<code>greedyPack</code>, <code>bruteForce</code> 호출의 <code>30</code>을 모두 <code>25</code>로).
-                    이번에는 무게당 가치 순 그리디도 물건1 + 물건3 = 25g, <strong>190원</strong>으로 최적과 같아집니다.
+                    <code>KnapsackComplete.java</code>의 <strong>데이터 B</strong>에서 배낭 용량을 30에서 <strong>25</strong>로 바꿔 보세요
+                    (<code>greedyPack</code> 호출의 <code>30</code>을 모두 <code>25</code>로).
+                    이번에는 무게당 가치 순 그리디도 물건1 + 물건3 = 무게 25, <strong>가치 190</strong>이 되어 두 그리디가 같아지고, 이 값은 최적과도 같습니다.
                     <em>반례는 데이터와 용량에 따라 나타났다 사라집니다 — 그래서 "한 번 맞았다"는 증명이 되지 못합니다.</em>
                 </p>
 
@@ -830,29 +701,29 @@ public class Item {
                 </details>
             </section>
 
-            <!-- 12. 최종 프로그램 작성 문제 -->
+            <!-- 11. 최종 프로그램 작성 문제 -->
             <section class="lesson-section lesson-section--assignment" id="sec-final" aria-labelledby="h-final">
-                <h2 id="h-final" data-toc-label="최종 프로그램 작성 문제"><span class="section-no">12</span>최종 프로그램 작성 문제</h2>
+                <h2 id="h-final" data-toc-label="최종 프로그램 작성 문제"><span class="section-no">11</span>최종 프로그램 작성 문제</h2>
 
                 <h3>문제 제목 — 캠핑 짐 싸기 도우미</h3>
 
                 <h3>문제 배경</h3>
                 <p>
                     동아리 캠핑을 앞두고 배낭 용량은 <strong>50kg</strong>인데 챙기고 싶은 장비는 그보다 많습니다.
-                    총무가 부탁합니다. "장비마다 필요도 점수를 매겼어. <strong>점수 합이 최대</strong>가 되게 짐을 싸 줘.
-                    그리고 <strong>'무게당 점수가 높은 것부터' 싸는 방법이 정말 최선인지</strong>도 확인해서 알려 줘."
-                    <em>오늘 배운 0-1 배낭 그리디와 억지 기법을 모두 써서, 그리디의 답을 완전 탐색으로 검증하는 프로그램입니다.</em>
+                    총무가 부탁합니다. "장비마다 필요도 점수를 매겼어. <strong>'무게당 점수가 높은 것부터'</strong> 싸는 방법으로 짐을 싸 주고,
+                    어떤 장비를 담고 어떤 장비를 뺐는지 <strong>이유까지 출력</strong>해 줘."
+                    <em>오늘 배운 0-1 배낭 그리디를 그대로 적용하면 됩니다.</em>
                 </p>
 
                 <h3>프로그램 목표</h3>
-                <p>장비 목록을 무게당 점수 순으로 정렬해 그리디로 짐을 싸고, 억지 기법으로 최적해를 구해 두 결과를 비교하여 출력하는 콘솔 프로그램을 완성합니다.</p>
+                <p>장비 목록을 무게당 점수 순으로 정렬한 뒤, 앞에서부터 들어가는 장비를 담는 그리디 선택 과정과 총 점수를 출력하는 콘솔 프로그램을 완성합니다.</p>
 
                 <h3>필수 요구사항</h3>
                 <ol>
                     <li><code>sortByRatio(Item[] items)</code> — 무게당 점수(<code>value / weight</code>) 내림차순 정렬을 <strong>삽입 정렬로 직접</strong> 구현한다. (원본 배열은 바꾸지 않고 복사본을 정렬)</li>
                     <li><code>greedyPack(Item[] sorted, int capacity)</code> — 정렬된 순서대로 검토하며 들어가면 담고 아니면 건너뛴다. 각 결정을 출력하고 총 점수를 반환한다.</li>
-                    <li><code>bruteForce(Item[] items, int capacity)</code> — 모든 부분집합을 확인해 최대 점수를 구하고 최적 조합을 출력한다.</li>
-                    <li>마지막 줄에 그리디 점수와 최적 점수를 비교해, 같으면 "그리디가 최적이다", 다르면 차이와 함께 "그리디는 최적이 아니다"를 출력한다.</li>
+                    <li>건너뛸 때는 이유(현재 무게 + 장비 무게 &gt; 용량)를 함께 출력한다.</li>
+                    <li>마지막 줄에 그리디로 싼 짐의 총 점수를 출력한다.</li>
                 </ol>
 
                 <h3>입력 데이터</h3>
@@ -862,7 +733,7 @@ public class Item {
                 <h3>예상 출력</h3>
                 <pre class="quiz-code">== 캠핑 짐 싸기 도우미 (배낭 용량 50kg) ==
 
-[1단계] 무게당 가치 순 정렬
+[1단계] 무게당 점수 순 정렬
 텐트 (10kg, 60점, 무게당 6.0)
 침낭 (20kg, 100점, 무게당 5.0)
 코펠 (30kg, 120점, 무게당 4.0)
@@ -874,26 +745,22 @@ public class Item {
 건너뜀: 코펠 — 30 + 30 = 60kg &gt; 50kg
 담기: 간식 → 45kg, 210점
 
-[3단계] 완전 탐색으로 검증
-최적: 코펠, 침낭 → 50kg, 220점
-
-[결과] 그리디 210점 &lt; 최적 220점 → 그리디는 최적이 아니다 (차이 10점)</pre>
+[결과] 그리디로 싼 짐의 총 점수: 210점</pre>
 
                 <h3>제한 조건</h3>
                 <ul>
                     <li>장비는 1개 이상 20개 이하, 무게·점수는 1 이상의 정수.</li>
                     <li>무게의 합이 용량과 <strong>정확히 같아도</strong> 담을 수 있어야 한다.</li>
-                    <li>정렬은 반복문으로 직접 구현한다(<code>Arrays.sort</code> 사용 금지 — 검증용으로는 허용). 그리디 선택은 목록을 한 번만 순회해야 한다.</li>
+                    <li>정렬은 반복문으로 직접 구현한다(<code>Arrays.sort</code> 사용 금지). 그리디 선택은 목록을 한 번만 순회해야 한다.</li>
                     <li>용량에 안 들어가는 장비가 있어도 <strong>뒤의 작은 장비는 계속 검토</strong>해야 한다(<code>break</code> 금지).</li>
                 </ul>
 
                 <h3>구현 단계 안내</h3>
                 <ol>
-                    <li>아래 <code>Item</code> 클래스와 시작 코드를 실행해 현재 출력(정렬 안 됨, 0점)을 확인한다.</li>
-                    <li>TODO 1: <code>sortByRatio</code>를 완성한다 — 07 실습 코드의 <code>sortDesc</code>와 같은 삽입 정렬 구조.</li>
+                    <li>아래 <code>Item</code> 클래스와 시작 코드를 실행해 현재 출력(정렬 안 됨, 담기 없음)을 확인한다.</li>
+                    <li>TODO 1: <code>sortByRatio</code>를 완성한다 — 06 실습 코드의 <code>sortDesc</code>와 같은 삽입 정렬 구조.</li>
                     <li>TODO 2: <code>greedyPack</code>을 완성한다 — 경계(<code>&lt;=</code>)와 건너뛸 때의 출력 형식에 주의한다.</li>
-                    <li>TODO 3: <code>bruteForce</code>를 완성한다 — 비트마스크로 모든 부분집합을 만든다.</li>
-                    <li>TODO 4: 그리디와 최적을 비교하는 [결과] 줄을 출력한다.</li>
+                    <li>TODO 3: 총 점수를 출력하는 [결과] 줄을 완성한다.</li>
                     <li>예상 출력과 줄 단위로 비교하고, 아래 테스트 데이터를 모두 확인한다.</li>
                 </ol>
 
@@ -942,21 +809,13 @@ public class Item {
         return sorted;
     }
 
-    /** TODO 2: 정렬된 순서대로 보며, 남은 용량에 들어가면 담고 아니면 건너뛴다. 총 가치를 반환한다. */
+    /** TODO 2: 정렬된 순서대로 보며, 남은 용량에 들어가면 담고 아니면 건너뛴다. 총 점수를 반환한다. */
     static int greedyPack(Item[] sorted, int capacity) {
         int totalWeight = 0;
         int totalValue = 0;
         // TODO: 담을 때  "담기: 텐트 → 10kg, 60점"
         //       건너뛸 때 "건너뜀: 코펠 — 30 + 30 = 60kg &gt; 50kg"  형식으로 출력
         return totalValue;
-    }
-
-    /** TODO 3: 모든 부분집합(2^n개)을 확인해 최대 가치를 반환하고 "최적: ..." 줄을 출력한다. */
-    static int bruteForce(Item[] items, int capacity) {
-        int bestValue = 0;
-        // TODO: for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++) — 비트가 켜진 물건이 담긴 물건
-        System.out.println("최적: (아직 구현 안 됨)");
-        return bestValue;
     }
 
     public static void main(String[] args) {
@@ -971,7 +830,7 @@ public class Item {
         System.out.println("== 캠핑 짐 싸기 도우미 (배낭 용량 " + capacity + "kg) ==");
 
         System.out.println();
-        System.out.println("[1단계] 무게당 가치 순 정렬");
+        System.out.println("[1단계] 무게당 점수 순 정렬");
         Item[] sorted = sortByRatio(items);
         for (Item item : sorted) {
             System.out.println(item.name + " (" + item.weight + "kg, " + item.value + "점, 무게당 "
@@ -980,15 +839,10 @@ public class Item {
 
         System.out.println();
         System.out.println("[2단계] 그리디 선택 과정");
-        int greedy = greedyPack(sorted, capacity);
+        int total = greedyPack(sorted, capacity);
 
         System.out.println();
-        System.out.println("[3단계] 완전 탐색으로 검증");
-        int best = bruteForce(items, capacity);
-
-        System.out.println();
-        // TODO 4: greedy와 best를 비교해 "[결과] 그리디 210점 &lt; 최적 220점 → 그리디는 최적이 아니다 (차이 10점)"
-        //         형식으로 출력한다. 같으면 "... → 이 데이터에서는 그리디가 최적이다"를 출력한다.
+        // TODO 3: "[결과] 그리디로 싼 짐의 총 점수: 210점" 형식으로 total을 출력한다.
     }
 }</code></pre>
                 </article>
@@ -1003,22 +857,22 @@ public class Item {
                             <tr>
                                 <td>일반 데이터</td>
                                 <td>기본 장비 4개, 용량 50kg</td>
-                                <td>그리디 210점 &lt; 최적 220점 (코펠, 침낭)</td>
+                                <td>텐트, 침낭, 간식 → 총 210점</td>
                             </tr>
                             <tr>
                                 <td>특수 데이터</td>
                                 <td>기본 장비 4개, 용량 100kg (전부 들어감)</td>
-                                <td>그리디 330점 = 최적 330점 — 모든 장비 담기</td>
+                                <td>총 330점 — 모든 장비 담기</td>
                             </tr>
                             <tr>
                                 <td>경계 조건</td>
                                 <td>기본 장비 4개, 용량 30kg (텐트 10 + 침낭 20 = 정확히 30kg)</td>
-                                <td>그리디 160점 = 최적 160점 — 합이 용량과 같아도 담겨야 함(<code>&lt;=</code>)</td>
+                                <td>총 160점 — 합이 용량과 같아도 담겨야 함(<code>&lt;=</code>)</td>
                             </tr>
                             <tr>
                                 <td>경계 조건</td>
                                 <td>기본 장비 4개, 용량 5kg (하나도 안 들어감)</td>
-                                <td>그리디 0점 = 최적 0점 — 전부 "건너뜀"</td>
+                                <td>총 0점 — 전부 "건너뜀"</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1031,15 +885,14 @@ public class Item {
                     <li><input type="checkbox" id="check3"><label for="check3">정렬 결과가 텐트 → 침낭 → 코펠 → 간식 순(무게당 점수 내림차순)인가?</label></li>
                     <li><input type="checkbox" id="check4"><label for="check4">코펠이 건너뛰어진 뒤에도 간식(15kg)이 검토되어 담기는가? (<code>break</code>를 쓰지 않았는가)</label></li>
                     <li><input type="checkbox" id="check5"><label for="check5">무게의 합이 용량과 정확히 같은 경우(용량 30kg)도 담기는가? (<code>&lt;=</code>)</label></li>
-                    <li><input type="checkbox" id="check6"><label for="check6">그리디 점수 210점과 최적 점수 220점이 서로 다르게 출력되는가?</label></li>
+                    <li><input type="checkbox" id="check6"><label for="check6">무게당 점수를 정수 나눗셈이 아니라 <code>(double)</code> 변환으로 계산했는가?</label></li>
                 </ul>
 
                 <h3>추가 도전 과제</h3>
                 <ol>
-                    <li><strong>쪼갤 수 있는 버전:</strong> 06 의사코드의 <code>FractionalKnapsack</code>을 구현해 보세요.
-                        기본 데이터에서 텐트 + 침낭 + 코펠 2/3 = <strong>240점</strong>이 나오며, 0-1 최적(220점)보다 큰 이유를 설명해 보세요.</li>
-                    <li><strong>기준 실험:</strong> 정렬 기준을 "점수가 높은 순"으로 바꾸면 기본 데이터에서 몇 점이 나오는지 실험하고(코펠 + 침낭 = 220점), 무게당 점수 기준과 비교해 보세요.</li>
-                    <li><strong>반례 찾기:</strong> 장비의 무게·점수를 바꿔 가며 "무게당 점수 그리디는 최적인데, 점수 순 그리디는 틀리는" 데이터를 직접 만들어 보세요.</li>
+                    <li><strong>그리디의 한계 확인:</strong> 기본 데이터에서 <strong>코펠 + 침낭 = 50kg, 220점</strong>이 그리디의 210점보다 높습니다. 손으로 계산해 확인하고, 그리디가 코펠을 놓친 이유를 설명해 보세요.</li>
+                    <li><strong>기준 실험:</strong> 정렬 기준을 "점수가 높은 순"으로 바꾸면 기본 데이터에서 몇 점이 나오는지 실험해 보세요. (코펠 + 침낭 = 220점)</li>
+                    <li><strong>반례 찾기:</strong> 장비의 무게·점수를 바꿔 가며 "무게당 점수 그리디가 최적이 아닌" 데이터를 직접 만들어 보세요.</li>
                 </ol>
 
                 <h3>정답과 해설</h3>
@@ -1061,6 +914,10 @@ public class Item {
 
     // Item 클래스는 같은 폴더의 Item.java에 정의되어 있다.
 
+    static double ratio(Item item) {
+        return (double) item.value / item.weight;
+    }
+
     /** 무게당 가치(value/weight)가 큰 순서로 정렬한 복사본 — 삽입 정렬 */
     static Item[] sortByRatio(Item[] items) {
         Item[] sorted = items.clone();
@@ -1074,10 +931,6 @@ public class Item {
             sorted[j + 1] = cur;
         }
         return sorted;
-    }
-
-    static double ratio(Item item) {
-        return (double) item.value / item.weight;
     }
 
     /** 그리디: 정렬된 순서대로 보며, 남은 용량에 들어가면 담고 아니면 건너뛴다. */
@@ -1098,39 +951,6 @@ public class Item {
         return totalValue;
     }
 
-    /** 억지 기법: 모든 부분집합을 확인해 최대 가치를 구한다. */
-    static int bruteForce(Item[] items, int capacity) {
-        int n = items.length;
-        int bestValue = 0;
-        int bestMask = 0;
-
-        for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++) {
-            int weight = 0;
-            int value = 0;
-            for (int i = 0; i &lt; n; i++) {
-                if ((mask &amp; (1 &lt;&lt; i)) != 0) {
-                    weight += items[i].weight;
-                    value += items[i].value;
-                }
-            }
-            if (weight &lt;= capacity &amp;&amp; value &gt; bestValue) {
-                bestValue = value;
-                bestMask = mask;
-            }
-        }
-
-        String picked = "";
-        int bestWeight = 0;
-        for (int i = 0; i &lt; n; i++) {
-            if ((bestMask &amp; (1 &lt;&lt; i)) != 0) {
-                picked += (picked.isEmpty() ? "" : ", ") + items[i].name;
-                bestWeight += items[i].weight;
-            }
-        }
-        System.out.println("최적: " + picked + " → " + bestWeight + "kg, " + bestValue + "점");
-        return bestValue;
-    }
-
     public static void main(String[] args) {
         Item[] items = {
             new Item("코펠", 30, 120),
@@ -1143,7 +963,7 @@ public class Item {
         System.out.println("== 캠핑 짐 싸기 도우미 (배낭 용량 " + capacity + "kg) ==");
 
         System.out.println();
-        System.out.println("[1단계] 무게당 가치 순 정렬");
+        System.out.println("[1단계] 무게당 점수 순 정렬");
         Item[] sorted = sortByRatio(items);
         for (Item item : sorted) {
             System.out.println(item.name + " (" + item.weight + "kg, " + item.value + "점, 무게당 "
@@ -1152,19 +972,10 @@ public class Item {
 
         System.out.println();
         System.out.println("[2단계] 그리디 선택 과정");
-        int greedy = greedyPack(sorted, capacity);
+        int total = greedyPack(sorted, capacity);
 
         System.out.println();
-        System.out.println("[3단계] 완전 탐색으로 검증");
-        int best = bruteForce(items, capacity);
-
-        System.out.println();
-        if (greedy &lt; best) {
-            System.out.println("[결과] 그리디 " + greedy + "점 &lt; 최적 " + best + "점 → 그리디는 최적이 아니다 (차이 "
-                    + (best - greedy) + "점)");
-        } else {
-            System.out.println("[결과] 그리디 " + greedy + "점 = 최적 " + best + "점 → 이 데이터에서는 그리디가 최적이다");
-        }
+        System.out.println("[결과] 그리디로 싼 짐의 총 점수: " + total + "점");
     }
 }</code></pre>
                         </article>
@@ -1178,7 +989,7 @@ public class Item {
                             </header>
                             <pre><code id="out-solution">== 캠핑 짐 싸기 도우미 (배낭 용량 50kg) ==
 
-[1단계] 무게당 가치 순 정렬
+[1단계] 무게당 점수 순 정렬
 텐트 (10kg, 60점, 무게당 6.0)
 침낭 (20kg, 100점, 무게당 5.0)
 코펠 (30kg, 120점, 무게당 4.0)
@@ -1190,10 +1001,7 @@ public class Item {
 건너뜀: 코펠 — 30 + 30 = 60kg &gt; 50kg
 담기: 간식 → 45kg, 210점
 
-[3단계] 완전 탐색으로 검증
-최적: 코펠, 침낭 → 50kg, 220점
-
-[결과] 그리디 210점 &lt; 최적 220점 → 그리디는 최적이 아니다 (차이 10점)</code></pre>
+[결과] 그리디로 싼 짐의 총 점수: 210점</code></pre>
                         </article>
 
                         <h4>구현 순서와 핵심 알고리즘 적용 부분</h4>
@@ -1201,16 +1009,15 @@ public class Item {
                             <li><code>sortByRatio</code>는 4강 삽입 정렬에서 비교 기준만 <code>ratio(...)</code>로 바꾼 것입니다.
                                 그리디의 성패를 가르는 <strong>"최선의 정의"</strong>가 이 한 줄에 들어 있습니다.</li>
                             <li><code>greedyPack</code>의 <code>&lt;=</code>가 "무게의 합이 용량과 같아도 담는다"를 구현하고, <code>else</code>에서 <strong>건너뛰기만</strong> 하는 것이
-                                "뒤의 작은 물건도 계속 검토"를 보장합니다. 이 목록을 <strong>한 번만 순회</strong>하며 되돌아가지 않는 것이 그리디의 특징입니다.</li>
-                            <li>코펠(30kg)이 건너뛰어진 뒤 간식(15kg)이 담겨 210점이 되지만, 처음부터 코펠 + 침낭을 골랐다면 <strong>220점</strong>입니다.
-                                텐트(무게당 6.0)를 먼저 집은 "지금의 최선"이 미래의 더 좋은 선택을 막은 것 — 0-1 배낭에서 그리디가 최적을 보장하지 못하는 이유입니다.</li>
-                            <li><code>bruteForce</code>는 <code>mask</code>의 비트 하나하나가 "그 장비를 담는가"이며, 2ⁿ개 조합을 모두 확인하므로 느리지만 <strong>항상 정답</strong>입니다 — 그래서 그리디의 검증용으로 씁니다.</li>
+                                "뒤의 작은 장비도 계속 검토"를 보장합니다. 목록을 <strong>한 번만 순회</strong>하며 되돌아가지 않는 것이 그리디의 특징입니다.</li>
+                            <li>코펠(30kg)이 건너뛰어진 뒤 간식(15kg)이 담겨 210점이 되지만, 코펠 + 침낭을 골랐다면 <strong>220점</strong>입니다.
+                                텐트(무게당 6.0)를 먼저 집은 "지금의 최선"이 더 좋은 조합을 막은 것 — 0-1 배낭에서 그리디가 최적을 보장하지 못하는 이유입니다.</li>
                         </ol>
 
                         <h4>복잡도 분석</h4>
                         <ul>
-                            <li>삽입 정렬 O(n²) + 그리디 선택 O(n) = <strong>O(n²)</strong>. <code>Arrays.sort</code>로 바꾸면 O(n log n)까지 줄어듭니다.</li>
-                            <li><code>bruteForce</code>는 부분집합 2ⁿ개 × 각 n번 합산 = <strong>O(n · 2ⁿ)</strong> — 장비가 20개면 약 2천만 번, 30개면 300억 번이라 한계가 뚜렷합니다.</li>
+                            <li>삽입 정렬 O(n²) + 그리디 선택 O(n) = 전체 <strong>O(n²)</strong>. <code>Arrays.sort</code>로 바꾸면 O(n log n)까지 줄어듭니다.</li>
+                            <li>정렬된 복사본 배열을 쓰므로 공간은 O(n)입니다.</li>
                         </ul>
 
                         <h4>자주 발생하는 오류</h4>
@@ -1223,32 +1030,29 @@ public class Item {
 
                         <h4>다른 해결 방법</h4>
                         <p>
-                            물건을 쪼갤 수 있게 바꾸면(추가 도전 1) 같은 정렬 + 순회만으로 <strong>최적</strong>이 보장됩니다.
                             통째로만 담아야 하면서 최적이 필요하다면 11강의 <strong>동적 계획법</strong>이
-                            부분 문제의 답을 저장해 O(n · W)에 풀어 줍니다.
-                            <em>그리디는 빠른 근사해, 억지 기법은 느린 정답, 동적 계획법은 그 사이의 해법입니다.</em>
+                            부분 문제의 답을 저장해 풀어 줍니다. <em>그리디는 빠르지만 최적이 보장되지 않는 해법입니다.</em>
                         </p>
                     </div>
                 </details>
             </section>
 
-            <!-- 13. 오늘의 핵심 정리 -->
+            <!-- 12. 오늘의 핵심 정리 -->
             <section class="lesson-section" id="sec-summary" aria-labelledby="h-summary">
-                <h2 id="h-summary" data-toc-label="오늘의 핵심 정리"><span class="section-no">13</span>오늘의 핵심 정리</h2>
+                <h2 id="h-summary" data-toc-label="오늘의 핵심 정리"><span class="section-no">12</span>오늘의 핵심 정리</h2>
                 <ul class="summary-list">
                     <li><strong>그리디</strong>는 매 순간 최선을 선택하고 번복하지 않는 설계 기법이다. 대개 정렬 한 번 + 순회 한 번으로 끝나 빠르지만, <strong>최적은 보장되지 않아 반드시 검증</strong>해야 한다.</li>
                     <li>선택 기준 세 가지: <strong>실현 가능해야 하고, 최적이라 여겨지는 선택을 하며, 한 번 선택하면 되돌릴 수 없다</strong>.</li>
                     <li>거스름돈은 "큰 동전부터" 그리디(Θ(m))이며, 한국 동전처럼 <strong>배수 관계</strong>면 최적이다. 12원 동전이 있는 16원은 그리디 5개 vs 최적 3개 — <strong>반례 하나면 그리디는 그 문제의 정답 전략이 아니다</strong>.</li>
-                    <li>0-1 배낭의 억지 기법은 모든 부분집합을 확인하는 <strong>O(2ⁿ)</strong>이다. "가장 비싼 순"과 "무게당 가치 순" 그리디는 <strong>둘 다 반례가 있어</strong> 최적을 보장하지 못한다.</li>
-                    <li>물건을 <strong>쪼갤 수 있으면</strong>(배낭 빈틈없이 채우기) 무게당 가치 그리디가 <strong>최적</strong>이며 Θ(n log n)이다. 같은 배낭도 문제 조건에 따라 그리디의 정답 여부가 달라진다.</li>
+                    <li>0-1 배낭은 물건을 통째로만 담아야 한다. "가치가 높은 순"과 "무게당 가치 순" 그리디는 <strong>둘 다 반례가 있어</strong> 최적을 보장하지 못한다 (소풍 가방: 10점 vs 최적 14점, 데이터 B: 190 vs 최적 200).</li>
                     <li>그리디의 답은 <strong>느리지만 확실한 방법(완전 탐색)</strong>으로 검증할 수 있다 — 작은 입력으로 반례부터 찾아보는 습관이 중요하다.</li>
                 </ul>
                 <div id="lesson-complete-slot"></div>
             </section>
 
-            <!-- 14. 다음 강의 연결 -->
+            <!-- 13. 다음 강의 연결 -->
             <section class="lesson-section" id="sec-next" aria-labelledby="h-next">
-                <h2 id="h-next" data-toc-label="다음 강의 연결"><span class="section-no">14</span>다음 강의 연결</h2>
+                <h2 id="h-next" data-toc-label="다음 강의 연결"><span class="section-no">13</span>다음 강의 연결</h2>
                 <p>
                     다음 강의는 <strong>11강. 동적 계획법(DP)</strong>입니다.
                     오늘 그리디가 풀지 못한 문제를 DP가 이어받습니다.
@@ -1279,125 +1083,6 @@ public class Item {
     <script src="../assets/js/visualization.js"></script>
     <script src="../assets/js/quiz.js"></script>
     <script>
-        /* ===== 시각화: 거스름돈 주기 그리디 — 큰 동전부터 검토하며 개수 확정 ===== */
-        (function () {
-            /* 검증용: 동적 계획으로 구한 최소 동전 수 (실제 최적해) */
-            function optimalCount(amount, coins) {
-                var best = [0];
-                for (var a = 1; a <= amount; a++) {
-                    best[a] = Infinity;
-                    for (var k = 0; k < coins.length; k++) {
-                        if (coins[k] <= a && best[a - coins[k]] + 1 < best[a]) {
-                            best[a] = best[a - coins[k]] + 1;
-                        }
-                    }
-                }
-                return best[amount];
-            }
-
-            function makeSteps(input) {
-                var amount = input.amount;
-                var coins = input.coins;
-                var steps = [];
-                var status = coins.map(function () { return ""; });
-                var counts = coins.map(function () { return null; });
-                var remaining = amount;
-                var total = 0;
-
-                function cells(currentIdx) {
-                    return coins.map(function (c, i) {
-                        var cls = (i === currentIdx) ? "current" : status[i];
-                        var sub = "—";
-                        if (counts[i] !== null) {
-                            sub = "× " + counts[i] + "개" + (status[i] === "done" ? " ✓" : " ✗");
-                        }
-                        return { v: c + "원", sub: sub, cls: cls };
-                    });
-                }
-
-                steps.push({
-                    caption: "거스름돈 " + amount + "원을 가장 적은 개수의 동전으로 주어야 합니다. 큰 동전부터 차례로 검토하며, 쓸 수 있는 만큼 최대한 선택합니다.",
-                    counters: { "동전 수": 0, "남은 금액": amount },
-                    view: [
-                        { type: "array", label: "동전 (액면가 큰 순)", cells: cells(-1) },
-                        { type: "note", text: "그리디 기준: 남은 금액을 넘지 않는 가장 큰 동전을 최대한 많이 선택한다" }
-                    ]
-                });
-
-                for (var i = 0; i < coins.length && remaining > 0; i++) {
-                    var coin = coins[i];
-                    var q = Math.floor(remaining / coin);
-
-                    steps.push({
-                        caption: "검토: " + coin + "원 — 남은 금액 " + remaining + "원 ÷ " + coin + "원 = 몫 " + q + ".",
-                        counters: { "동전 수": total, "남은 금액": remaining },
-                        view: [
-                            { type: "array", label: "동전 (액면가 큰 순)", cells: cells(i) },
-                            { type: "note", text: "남은 금액: " + remaining + "원" }
-                        ]
-                    });
-
-                    counts[i] = q;
-                    if (q > 0) {
-                        status[i] = "done";
-                        remaining = remaining % coin;
-                        total += q;
-                        steps.push({
-                            caption: "선택: " + coin + "원 × " + q + "개 (" + (coin * q) + "원). 남은 금액은 나머지 " + remaining + "원입니다. 선택은 번복하지 않습니다.",
-                            counters: { "동전 수": total, "남은 금액": remaining },
-                            view: [
-                                { type: "array", label: "동전 (액면가 큰 순)", cells: cells(-1) },
-                                { type: "note", text: "남은 금액: " + remaining + "원" }
-                            ]
-                        });
-                    } else {
-                        status[i] = "error";
-                        steps.push({
-                            caption: "버림: " + coin + "원은 남은 금액 " + remaining + "원보다 커서 쓸 수 없습니다. 다음으로 큰 동전을 검토합니다.",
-                            counters: { "동전 수": total, "남은 금액": remaining },
-                            view: [
-                                { type: "array", label: "동전 (액면가 큰 순)", cells: cells(-1) },
-                                { type: "note", text: "남은 금액: " + remaining + "원 (변화 없음)" }
-                            ]
-                        });
-                    }
-                }
-
-                var best = optimalCount(amount, coins);
-                var verdict = (total === best)
-                    ? "완전 탐색(최적)도 " + best + "개 — 이 동전 체계에서는 그리디가 최적입니다."
-                    : "그러나 최적은 " + best + "개! 그리디가 최적이 아닌 반례입니다 — 12원을 집는 순간 더 좋은 조합이 사라졌습니다.";
-                steps.push({
-                    caption: "완료 — 그리디의 답은 동전 " + total + "개입니다. " + verdict,
-                    counters: { "동전 수": total, "남은 금액": remaining },
-                    view: [
-                        { type: "array", label: "최종 결과", cells: cells(-1) },
-                        { type: "note", text: (total === best ? "배수 관계인 동전에서는 큰 동전부터가 항상 최선" : "배수 관계가 깨지면 그리디는 최적을 보장하지 못한다") }
-                    ]
-                });
-
-                return steps;
-            }
-
-            var turn = 0;
-            function makeInput() {
-                turn++;
-                if (turn % 2 === 1) {
-                    return { amount: 16, coins: [12, 10, 5, 1] };   // 그리디가 실패하는 반례
-                }
-                return { amount: (20 + Math.floor(Math.random() * 180)) * 10, coins: [500, 100, 50, 10] };
-            }
-
-            AlgoViz.create({
-                mount: "#viz-coin",
-                title: "거스름돈 주기 그리디 — 큰 동전부터",
-                legend: ["current", "done", "error"],
-                initialInput: { amount: 1260, coins: [500, 100, 50, 10] },
-                makeSteps: makeSteps,
-                makeInput: makeInput
-            });
-        })();
-
         /* ===== 확인 퀴즈 ===== */
         AlgoQuiz.init("#quiz-root", "greedy-algorithms", [
             {
@@ -1438,15 +1123,10 @@ public class Item {
             },
             {
                 type: "mc",
-                q: "물건의 일부분을 잘라서 담을 수 있는 배낭 문제(빈틈없이 채우기)를 최적으로 푸는 그리디 기준은 무엇인가요?",
-                choices: [
-                    "가치가 가장 큰 물건부터",
-                    "무게가 가장 가벼운 물건부터",
-                    "무게당 가치가 가장 높은 물건부터",
-                    "입력된 순서대로"
-                ],
-                answer: 2,
-                explain: "용량이 남으면 가치 효율이 가장 좋은 물건을 잘라서라도 채우므로 낭비되는 공간이 없어 최적입니다. 앞의 예(30g)에서 물건1 + 물건3 + 물건2의 ½ = 220원으로, 0-1 배낭의 최적(200원)보다도 큽니다."
+                q: "소풍 가방(용량 10kg)에 수박(8kg, 10점), 도시락(5kg, 7점), 과자(5kg, 7점)가 있습니다. '점수가 높은 물건부터' 그리디로 담으면 총 점수는 얼마인가요?",
+                choices: ["7점", "10점", "14점", "17점"],
+                answer: 1,
+                explain: "수박(10점)을 먼저 담으면 8kg이 차서 남은 2kg에 도시락·과자가 들어가지 않아 10점입니다. 도시락 + 과자는 10kg에 14점으로 더 좋은 조합이었습니다."
             },
             {
                 type: "predict",
@@ -1458,15 +1138,15 @@ public class Item {
             },
             {
                 type: "mc",
-                q: "물건이 20개인 0-1 배낭 문제를 억지 기법으로 풀 때 확인해야 하는 부분집합의 수는 얼마인가요?",
+                q: "0-1 배낭 문제에서 '0-1'이 뜻하는 것은 무엇인가요?",
                 choices: [
-                    "20개",
-                    "400개",
-                    "1,048,576개 (2²⁰)",
-                    "20! (약 2.4 × 10¹⁸)개"
+                    "각 물건을 통째로 담거나 안 담거나 둘 중 하나만 할 수 있다",
+                    "물건의 무게가 0 또는 1이다",
+                    "배낭의 용량이 0에서 1 사이이다",
+                    "물건의 가치가 0 또는 1이다"
                 ],
-                answer: 2,
-                explain: "물건마다 '담는다/안 담는다' 두 가지 선택이 있으므로 부분집합은 2ⁿ개입니다. n = 20이면 2²⁰ = 1,048,576개이고, n이 30이면 10억 개를 넘어 현실적으로 불가능해집니다."
+                answer: 0,
+                explain: "각 물건에 대해 '담는다(1) / 안 담는다(0)' 두 가지 선택만 있고, 물건을 잘라서 담을 수는 없다는 뜻입니다. 그래서 남는 용량이 낭비되어 그리디가 최적을 보장하지 못합니다."
             },
             {
                 type: "fill",
@@ -1485,12 +1165,12 @@ public class Item {
                     "totalValue를 먼저 더해야 해서"
                 ],
                 answer: 1,
-                explain: "안 들어가는 물건은 그 물건만 건너뛰어야 하는데 break가 담기 전체를 끝냅니다. 오류 2에서 본 것처럼 배낭 20g에서 50원(오류) 대신 110원이 나와야 합니다. (잘라 담고 끝내는 빈틈없이 채우기에서만 break가 맞습니다.)"
+                explain: "안 들어가는 물건은 그 물건만 건너뛰어야 하는데 break가 담기 전체를 끝냅니다. 오류 2에서 본 것처럼 배낭 20g에서 50원(오류) 대신 110원이 나와야 합니다."
             },
             {
                 type: "think",
-                q: "친구가 \"배낭 문제도 가장 가치가 높은 물건부터 담으면 되지?\"라고 말합니다. 이 말이 틀리는 경우를 오늘 확인한 실제 수치로 설명하고, 물건을 쪼갤 수 있을 때는 왜 다른지도 말해 보세요.",
-                modelAnswer: "틀리는 경우가 있습니다. 물건1(25g, 10원), 물건2(10g, 9원), 물건3(10g, 9원)에 배낭이 30g이면, 가장 비싼 물건1을 먼저 담는 순간 25g이 차서 나머지가 안 들어가 10원이 되지만, 물건2 + 물건3을 담으면 18원입니다. 지금의 최선(비싼 물건)이 미래의 더 좋은 선택을 막은 것입니다. 무게당 가치 기준으로 바꿔도 물건1(5g, 50원), 물건2(10g, 60원), 물건3(20g, 140원), 30g에서는 190원이 되어 최적 200원에 못 미칩니다. 0-1 배낭은 물건을 통째로만 담아야 해서 남는 공간이 낭비되기 때문입니다. 반면 물건을 쪼갤 수 있으면 남는 공간을 다음으로 효율 좋은 물건의 일부로 채울 수 있어, 무게당 가치 순 그리디가 220원으로 항상 최적입니다. 따라서 그리디를 쓰기 전에 작은 반례를 찾아보고, 최적이라고 말할 근거가 없으면 억지 기법이나 11강의 동적 계획법을 써야 합니다."
+                q: "친구가 \"배낭 문제도 가장 가치가 높은 물건부터 담으면 되지?\"라고 말합니다. 이 말이 틀리는 경우를 오늘 확인한 소풍 가방 수치로 설명해 보세요. 무게당 가치 기준으로 바꾸면 항상 해결될까요?",
+                modelAnswer: "틀리는 경우가 있습니다. 용량 10kg의 소풍 가방에 수박(8kg, 10점), 도시락(5kg, 7점), 과자(5kg, 7점)가 있을 때, 가장 점수가 높은 수박을 먼저 담으면 8kg이 차서 나머지가 들어가지 않아 10점이지만, 도시락 + 과자를 담으면 14점입니다. 지금의 최선(수박)이 미래의 더 좋은 선택을 막은 것입니다. 무게당 가치 기준으로 바꾸면 이 예제는 14점으로 해결되지만, 물건1(무게 5, 가치 50), 물건2(10, 60), 물건3(20, 140), 용량 30에서는 190이 되어 최적 200에 못 미칩니다. 0-1 배낭은 물건을 통째로만 담아야 해서 남는 용량이 낭비되기 때문입니다. 따라서 그리디를 쓰기 전에 작은 반례를 찾아보고, 최적이라고 말할 근거가 없으면 11강의 동적 계획법을 써야 합니다."
             }
         ]);
     </script>

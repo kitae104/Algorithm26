@@ -35,89 +35,34 @@ public class KnapsackComplete {
                 totalValue += item.value;
             }
         }
-        System.out.println(picked + "→ " + totalWeight + "g, " + totalValue + "원");
-        return totalValue;
-    }
-
-    /** 억지 기법: 모든 부분집합(2^n개)을 만들어 보고 가장 가치가 큰 것을 고른다. */
-    static int bruteForce(Item[] items, int capacity) {
-        int n = items.length;
-        int bestValue = 0;
-        int bestMask = 0;
-
-        for (int mask = 0; mask < (1 << n); mask++) {      // mask의 i번째 비트 = i번 물건을 담는가
-            int weight = 0;
-            int value = 0;
-            for (int i = 0; i < n; i++) {
-                if ((mask & (1 << i)) != 0) {
-                    weight += items[i].weight;
-                    value += items[i].value;
-                }
-            }
-            if (weight <= capacity && value > bestValue) {
-                bestValue = value;
-                bestMask = mask;
-            }
-        }
-
-        String picked = "";
-        for (int i = 0; i < n; i++) {
-            if ((bestMask & (1 << i)) != 0) {
-                picked += items[i].name + " ";
-            }
-        }
-        System.out.println(picked + "→ " + bestValue + "원");
-        return bestValue;
-    }
-
-    /** 배낭 빈틈없이 채우기: 물건을 쪼갤 수 있으면 무게당 가치 순 그리디가 최적이다. */
-    static double fractionalPack(Item[] items, int capacity) {
-        double totalValue = 0;
-        int remaining = capacity;
-
-        for (Item item : sortDesc(items, true)) {
-            if (item.weight <= remaining) {
-                totalValue += item.value;
-                remaining -= item.weight;
-            } else {
-                totalValue += item.value * ((double) remaining / item.weight);   // 일부만 담는다
-                break;
-            }
-        }
-        System.out.println("→ " + totalValue + "원");
+        System.out.println(picked + "→ 무게 " + totalWeight + ", 가치 " + totalValue);
         return totalValue;
     }
 
     public static void main(String[] args) {
-        // 데이터 A: "가장 비싼 물건부터" 담으면 실패하는 예
-        Item[] a = {
-            new Item("물건1", 25, 10),
-            new Item("물건2", 10, 9),
-            new Item("물건3", 10, 9)
+        // 데이터 A: 소풍 가방 — "가치가 높은 물건부터" 담으면 실패하는 예 (최적: 도시락 + 과자 = 14)
+        Item[] picnic = {
+            new Item("수박", 8, 10),
+            new Item("도시락", 5, 7),
+            new Item("과자", 5, 7)
         };
-        System.out.println("== 데이터 A (배낭 30g) ==");
+        System.out.println("== 소풍 가방 (용량 10) ==");
         System.out.print("가치 순 그리디       : ");
-        greedyPack(a, 30, false);
+        greedyPack(picnic, 10, false);
         System.out.print("무게당 가치 순 그리디: ");
-        greedyPack(a, 30, true);
-        System.out.print("완전 탐색(최적)      : ");
-        bruteForce(a, 30);
+        greedyPack(picnic, 10, true);
 
-        // 데이터 B: "무게당 가치가 높은 물건부터" 담아도 실패하는 예
+        // 데이터 B: "무게당 가치가 높은 물건부터" 담아도 실패하는 예 (최적: 물건2 + 물건3 = 200)
         Item[] b = {
             new Item("물건1", 5, 50),
             new Item("물건2", 10, 60),
             new Item("물건3", 20, 140)
         };
         System.out.println();
-        System.out.println("== 데이터 B (배낭 30g) ==");
+        System.out.println("== 데이터 B (용량 30) ==");
         System.out.print("가치 순 그리디       : ");
         greedyPack(b, 30, false);
         System.out.print("무게당 가치 순 그리디: ");
         greedyPack(b, 30, true);
-        System.out.print("완전 탐색(최적)      : ");
-        bruteForce(b, 30);
-        System.out.print("쪼갤 수 있다면(분할) : ");
-        fractionalPack(b, 30);
     }
 }
