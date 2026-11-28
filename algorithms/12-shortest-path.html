@@ -67,7 +67,7 @@
                             <li><strong>그래프 표현(9강)</strong> 위에서</li>
                             <li><strong>그리디 선택(10강)</strong>으로 다음 정점을 확정</li>
                             <li><strong>점화식 모양의 거리 갱신(11강)</strong>으로 거리를 좁힘</li>
-                            <li>마지막에는 <strong>우선순위 큐(6·10강)</strong>로 속도까지 끌어올림</li>
+                            <li>마지막에는 <strong>우선순위 큐(6강)</strong>로 속도까지 끌어올림</li>
                         </ul>
                     </li>
                     <li>진행 순서: 무가중치 BFS → BFS의 실패 → 거리 배열과 완화 → 배열 버전 다익스트라 → 우선순위 큐 버전</li>
@@ -332,7 +332,7 @@ BFS는 간선 수가 가장 적은 경로를 찾을 뿐,
                 <h3>7. 우선순위 큐 복습 — "가장 가까운 정점 뽑기"를 빠르게</h3>
                 <ul>
                     <li>"미확정 중 최솟값 뽑기"를 매번 배열 전체를 훑어 찾으면 한 번에 O(V)</li>
-                    <li>6강과 10강에서 배운 <code>PriorityQueue</code>는 <strong>가장 작은 항목을 O(log V)에 꺼내 주는</strong> 자료구조</li>
+                    <li>6강에서 배운 <code>PriorityQueue</code>는 <strong>가장 작은 항목을 O(log V)에 꺼내 주는</strong> 자료구조</li>
                     <li>거리와 정점 번호를 <code>int[]{거리, 정점}</code>으로 묶어 넣고 <code>Comparator.comparingInt(item -&gt; item[0])</code>로 "거리 기준 최소"를 지정하면, <code>poll()</code>이 항상 가장 가까운 후보를 꺼내 줌</li>
                     <li><em>단, 같은 정점이 큐에 여러 번 들어갈 수 있으므로(거리가 갱신될 때마다 새로 넣기 때문) 꺼낸 뒤 <strong>이미 확정된 정점이면 건너뛰는</strong> 처리가 필요</em> — 실습 코드에서 확인</li>
                 </ul>
@@ -403,7 +403,7 @@ BFS는 간선 수가 가장 적은 경로를 찾을 뿐,
     우선순위 큐 pq에 (0, start)를 넣는다             // 항목 = (거리, 정점)
 
     pq가 빌 때까지 반복:
-        (d, u) ← pq에서 거리가 가장 작은 항목        // O(log V) 꺼내기 (6·10강)
+        (d, u) ← pq에서 거리가 가장 작은 항목        // O(log V) 꺼내기 (6강)
         u가 이미 확정이면 건너뛴다                   // 낡은 항목 무시
         u를 확정한다                                 // 처음 꺼낸 순간의 d가 최종 답
 
@@ -429,7 +429,7 @@ BFS는 간선 수가 가장 적은 경로를 찾을 뿐,
                 <h2 id="h-complete" data-toc-label="실습 코드"><span class="section-no">07</span>실습 코드</h2>
                 <p class="lecture-lead">의사코드(06)의 <strong>우선순위 큐 버전</strong>을 Java로 옮깁니다. 배열 버전 대신 큐 버전을 구현하는 이유는 —
                     "미확정 정점 중 dist가 가장 작은 정점을 찾는" 그리디 선택을 매번 전체 배열을 훑지 않고(O(V)),
-                    <strong>PriorityQueue</strong>(6·10강)가 O(log V)에 대신 찾아 주기 때문입니다.</p>
+                    <strong>PriorityQueue</strong>(6강)가 O(log V)에 대신 찾아 주기 때문입니다.</p>
                 <ul>
                     <li>완화(relaxation) 규칙 <code>dist[u] + w &lt; dist[v]</code>와 <code>prev[v] ← u</code> 기록은 06 의사코드 두 버전에서 완전히 같음 — 달라지는 것은 다음 정점을 찾는 방법뿐</li>
                     <li>큐 항목은 <code>int[]{거리, 정점 번호}</code>이고, 거리가 갱신될 때마다 새 항목을 넣기 때문에 같은 정점이 큐에 여러 번 들어갈 수 있음</li>
@@ -500,7 +500,7 @@ public class DijkstraComplete {
 
     /**
      * 우선순위 큐 버전 다익스트라.
-     * 큐 항목은 {거리, 정점 번호} 배열 — 거리가 작은 항목부터 나온다(10강의 PriorityQueue).
+     * 큐 항목은 {거리, 정점 번호} 배열 — 거리가 작은 항목부터 나온다(6강의 PriorityQueue).
      * pickClosest의 O(V) 훑기를 큐의 O(log V) 꺼내기로 바꾼 것이다.
      */
     static Result dijkstra(List&lt;List&lt;Edge&gt;&gt; graph, int start) {
@@ -1655,7 +1655,7 @@ public class PathFinderSolution {
                     <li><strong>완화(relaxation)</strong>: <code>dist[v] = min(dist[v], dist[u] + w)</code> — 11강 점화식과 같은 모양의 갱신 규칙.</li>
                     <li><strong>다익스트라 = 그리디 확정 + 완화 반복.</strong> 미확정 중 dist가 가장 작은 정점은 그대로 확정해도 된다(가중치 ≥ 0일 때).
                         음수 가중치가 있으면 이 논리가 무너져 다익스트라를 쓸 수 없다(벨만-포드의 영역).</li>
-                    <li>뽑기를 배열 훑기로 하면 <strong>O(V²)</strong>, 우선순위 큐(6·10강)로 하면 <strong>O((V+E) log V)</strong>.
+                    <li>뽑기를 배열 훑기로 하면 <strong>O(V²)</strong>, 우선순위 큐(6강)로 하면 <strong>O((V+E) log V)</strong>.
                         큐 버전은 <strong>꺼낼 때 확정</strong>하고, 이미 확정된 정점의 낡은 항목은 건너뛴다.</li>
                     <li><strong>prev 배열</strong>에 "어디서 왔는지"를 기록하면 도착점에서 거꾸로 따라가 경로를 복원할 수 있다.</li>
                 </ul>

@@ -88,6 +88,8 @@ const REQUIRED_SECTIONS = [
 /* 없앤 섹션이 다시 들어오지 않게.
    "사람이 직접 해결해 보기"(sec-hand)는 없애고 핵심 개념에서 바로 시작한다.
    "선수 지식"(sec-prereq)도 없애고 학습 목표 다음에 바로 실제 문제 상황으로 넘어간다. */
+const NO_APPLICATION_LESSONS = new Set(["greedy-algorithms"]);
+
 const REMOVED_SECTIONS = ["sec-hand", "sec-prereq"];
 
 const REQUIRED_MARKERS = [
@@ -120,6 +122,8 @@ for (const lesson of lessons) {
     const html = readFileSync(filePath, "utf8");
 
     for (const id of REQUIRED_SECTIONS) {
+        /* 10강은 거스름돈·0-1 배낭 두 문제에 집중하므로 실제 데이터 응용 예제 절을 두지 않는다 */
+        if (id === "sec-application" && NO_APPLICATION_LESSONS.has(lesson.id)) continue;
         if (!html.includes(`id="${id}"`)) fail(`${lesson.path}: 필수 섹션 누락 — ${id}`);
     }
     for (const id of REMOVED_SECTIONS) {
@@ -424,7 +428,6 @@ const MODERNIZE_LESSONS = new Set([
     "brute-force-string-hash",
     "sorting-algorithms",
     "search-algorithms",
-    "greedy-algorithms",
     "algorithm-project"
 ]);
 

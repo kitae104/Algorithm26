@@ -148,10 +148,10 @@ window.ALGORITHMS = [
         englishTitle: "Greedy Algorithms",
         category: "설계 기법",
         difficulty: "중급",
-        examples: 14,
+        examples: 6,
         language: "Java",
         description:
-            "매 순간 최선을 선택하는 그리디 전략으로 동전 교환과 회의실 배정을 해결하고 그리디가 실패하는 사례도 분석합니다.",
+            "매 순간 최선을 선택하는 그리디 전략으로 거스름돈 주기와 0-1 배낭 채우기를 풀고 그리디가 최적이 아닌 사례를 검증합니다.",
         path: "algorithms/10-greedy-algorithms.html"
     },
     {
