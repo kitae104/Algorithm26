@@ -83,7 +83,7 @@
                     <li>학생은 그리디 알고리즘의 선택 기준 세 가지(실현 가능, 최적이라 여겨지는 선택, 번복 불가)를 예를 들어 설명할 수 있다.</li>
                     <li>학생은 거스름돈 주기를 "가장 큰 동전부터" 그리디로 구현하고, 시간 복잡도가 동전 종류 수 m에 비례함을 설명할 수 있다.</li>
                     <li>학생은 12원 동전 반례로 그리디가 최적이 아닐 수 있음을 보이고 완전 탐색 결과와 비교할 수 있다.</li>
-                    <li>학생은 0-1 배낭 채우기를 그리디(가치 순, 무게당 가치 순)로 구현하고, 두 기준 모두 최적이 아닌 반례가 있음을 설명할 수 있다.</li>
+                    <li>학생은 0-1 배낭 채우기에서 그리디(가치 순, 무게당 가치 순)의 두 기준 모두 최적이 아닌 반례가 있음을 그림으로 설명할 수 있다.</li>
                 </ul>
             </section>
 
@@ -210,39 +210,12 @@
         remaining ← remaining을 coin으로 나눈 나머지    // 남은 금액만 다음 동전으로 넘김
     totalCount를 반환한다</code></pre>
                 </article>
-
-                <h3>0-1 배낭 그리디 (Greedy 0-1 Knapsack)</h3>
-                <article class="code-card">
-                    <header class="code-card__header">
-                        <div class="code-card__info">
-                            <span class="code-card__language">Pseudo</span>
-                            <strong class="code-card__filename">0-1 배낭 그리디</strong>
-                        </div>
-                        <button type="button" class="copy-code-button" data-copy-target="code-pseudo-knap01" aria-label="0-1 배낭 그리디 의사코드 복사">코드 복사</button>
-                    </header>
-                    <pre><code id="code-pseudo-knap01">알고리즘 GreedyKnapsack01(items, W, 기준)               // 기준: 가치 또는 무게당 가치
-    items를 기준 값 내림차순으로 정렬한다                // 그리디의 전처리 (4강 정렬)
-    cW ← 0                                              // 담은 무게의 합
-    cV ← 0                                              // 담은 가치의 합
-    items의 각 물건 x에 대해 순서대로:
-        만약 cW + x.weight ≤ W 이면:                    // 실현 가능한 선택인가?
-            x를 담는다: cW ← cW + x.weight, cV ← cV + x.value
-        아니면:
-            x를 건너뛴다                                // 통째로만 담을 수 있다
-    cV를 반환한다                                       // 최적이라는 보장은 없다!</code></pre>
-                </article>
-
-                <p><strong>두 알고리즘 비교</strong></p>
-                <ul>
-                    <li>구조가 같음: <strong>최선의 순서를 만들고(내림차순) → 앞에서부터 실현 가능하면 선택한다</strong></li>
-                    <li>거스름돈은 "남은 금액보다 큰 동전은 쓰지 않음", 배낭은 "남은 용량에 안 들어가는 물건은 건너뜀" — 둘 다 <strong>선택 기준 1(실현 가능)</strong>을 지키는 부분</li>
-                </ul>
             </section>
 
             <!-- 6. 실습 코드 -->
             <section class="lesson-section" id="sec-complete" aria-labelledby="h-complete">
                 <h2 id="h-complete" data-toc-label="실습 코드"><span class="section-no">06</span>실습 코드</h2>
-                <p class="lecture-lead">의사코드(05)를 Java로 옮깁니다. <strong>거스름돈</strong>은 그리디의 답을 완전 탐색과 비교하고, <strong>0-1 배낭</strong>은 두 가지 그리디 기준을 같은 코드로 실험합니다.</p>
+                <p class="lecture-lead">의사코드(05)를 Java로 옮깁니다. <strong>거스름돈</strong> 그리디의 답을 완전 탐색과 비교해 최적인지 직접 확인합니다.</p>
                 <h3>거스름돈 주기</h3>
                 <ul>
                     <li><code>greedyChange</code>: 나눗셈(<code>/</code>)으로 "이 동전을 최대 몇 개 쓸 수 있는가"를, 나머지(<code>%</code>)로 "남은 금액"을 계산 — 반복문 하나가 그리디 선택 그 자체</li>
@@ -331,139 +304,12 @@
 그리디: 5개, 완전 탐색(최적): 3개
 → 그리디가 최적이 아닙니다!</code></pre>
                 </article>
-
-                <h3>0-1 배낭 채우기</h3>
-                <ul>
-                    <li><code>greedyPack</code>: 기준(가치 / 무게당 가치)을 <code>byRatio</code>로 바꿔 가며 같은 코드로 두 그리디를 실험</li>
-                    <li><code>if (totalWeight + item.weight &lt;= capacity)</code> 한 줄이 "실현 가능한 선택만 확정"하는 부분 — 안 들어가면 <strong>그 물건만 건너뛰고</strong> 다음 물건을 계속 검토</li>
-                </ul>
-                <article class="code-card">
-                    <header class="code-card__header">
-                        <div class="code-card__info">
-                            <span class="code-card__language">Java</span>
-                            <strong class="code-card__filename">Item.java</strong>
-                        </div>
-                        <button type="button" class="copy-code-button" data-copy-target="code-complete-item" aria-label="Item.java 코드 복사">코드 복사</button>
-                    </header>
-                    <pre><code id="code-complete-item" class="language-java">/** 배낭에 넣을 물건 정보를 담는 작은 기록용 클래스 */
-public class Item {
-    String name;
-    int weight;   // 무게
-    int value;    // 가치
-
-    Item(String name, int weight, int value) {
-        this.name = name;
-        this.weight = weight;
-        this.value = value;
-    }
-}</code></pre>
-                </article>
-                <article class="code-card">
-                    <header class="code-card__header">
-                        <div class="code-card__info">
-                            <span class="code-card__language">Java</span>
-                            <strong class="code-card__filename">KnapsackComplete.java</strong>
-                        </div>
-                        <button type="button" class="copy-code-button" data-copy-target="code-complete-knap" aria-label="KnapsackComplete.java 코드 복사">코드 복사</button>
-                    </header>
-                    <pre><code id="code-complete-knap" class="language-java">public class KnapsackComplete {
-
-    // Item 클래스는 같은 폴더의 Item.java에 정의되어 있다.
-
-    /** 정렬 기준: 무게당 가치 순이면 value/weight, 가치 순이면 value */
-    static double key(Item item, boolean byRatio) {
-        return byRatio ? (double) item.value / item.weight : item.value;
-    }
-
-    /** 기준 값이 큰 물건이 앞에 오도록 정렬한 복사본 (4강 삽입 정렬) */
-    static Item[] sortDesc(Item[] items, boolean byRatio) {
-        Item[] sorted = items.clone();
-        for (int i = 1; i &lt; sorted.length; i++) {
-            Item cur = sorted[i];
-            int j = i - 1;
-            while (j &gt;= 0 &amp;&amp; key(sorted[j], byRatio) &lt; key(cur, byRatio)) {
-                sorted[j + 1] = sorted[j];
-                j--;
-            }
-            sorted[j + 1] = cur;
-        }
-        return sorted;
-    }
-
-    /** 0-1 배낭 그리디: 기준이 큰 물건부터 보며, 남은 용량에 들어가면 통째로 담는다. */
-    static int greedyPack(Item[] items, int capacity, boolean byRatio) {
-        String picked = "";
-        int totalWeight = 0;
-        int totalValue = 0;
-
-        for (Item item : sortDesc(items, byRatio)) {
-            if (totalWeight + item.weight &lt;= capacity) {   // 안 들어가면 건너뛴다 (break 아님!)
-                picked += item.name + " ";
-                totalWeight += item.weight;
-                totalValue += item.value;
-            }
-        }
-        System.out.println(picked + "→ 무게 " + totalWeight + ", 가치 " + totalValue);
-        return totalValue;
-    }
-
-    public static void main(String[] args) {
-        // 데이터 A: 소풍 가방 — "가치가 높은 물건부터" 담으면 실패하는 예 (최적: 도시락 + 과자 = 14)
-        Item[] picnic = {
-            new Item("수박", 8, 10),
-            new Item("도시락", 5, 7),
-            new Item("과자", 5, 7)
-        };
-        System.out.println("== 소풍 가방 (용량 10) ==");
-        System.out.print("가치 순 그리디       : ");
-        greedyPack(picnic, 10, false);
-        System.out.print("무게당 가치 순 그리디: ");
-        greedyPack(picnic, 10, true);
-
-        // 데이터 B: "무게당 가치가 높은 물건부터" 담아도 실패하는 예 (최적: 물건2 + 물건3 = 200)
-        Item[] b = {
-            new Item("물건1", 5, 50),
-            new Item("물건2", 10, 60),
-            new Item("물건3", 20, 140)
-        };
-        System.out.println();
-        System.out.println("== 데이터 B (용량 30) ==");
-        System.out.print("가치 순 그리디       : ");
-        greedyPack(b, 30, false);
-        System.out.print("무게당 가치 순 그리디: ");
-        greedyPack(b, 30, true);
-    }
-}</code></pre>
-                </article>
-                <article class="code-card code-card--output">
-                    <header class="code-card__header">
-                        <div class="code-card__info">
-                            <span class="code-card__language">출력</span>
-                            <strong class="code-card__filename">실행 결과</strong>
-                        </div>
-                        <button type="button" class="copy-code-button" data-copy-target="out-complete-knap" aria-label="배낭 실행 결과 복사">복사</button>
-                    </header>
-                    <pre><code id="out-complete-knap">== 소풍 가방 (용량 10) ==
-가치 순 그리디       : 수박 → 무게 8, 가치 10
-무게당 가치 순 그리디: 도시락 과자 → 무게 10, 가치 14
-
-== 데이터 B (용량 30) ==
-가치 순 그리디       : 물건3 물건2 → 무게 30, 가치 200
-무게당 가치 순 그리디: 물건1 물건3 → 무게 25, 가치 190</code></pre>
-                </article>
-                <div class="note-box note-box--warn">
-                    <span class="note-box__title">주의 — 한 데이터에서 맞았다고 믿으면 안 됩니다</span>
-                    <ul>
-                        <li><em>무게당 가치 순 그리디는 소풍 가방에서 최적(14)이었지만 데이터 B에서는 190으로 최적(200)에 못 미침 — <strong>반례는 하나면 충분</strong></em></li>
-                        <li>가치 순 그리디는 반대로 소풍 가방에서 틀리고 데이터 B에서 맞음 — 두 기준 모두 "항상 맞는" 기준이 아님</li>
-                    </ul>
-                </div>
             </section>
 
             <!-- 7. 잘못된 코드와 오류 찾기 -->
             <section class="lesson-section" id="sec-bugs" aria-labelledby="h-bugs">
                 <h2 id="h-bugs" data-toc-label="잘못된 코드와 오류 찾기"><span class="section-no">07</span>잘못된 코드와 오류 찾기</h2>
-                <p class="lecture-lead">그리디에서 초보자가 자주 만드는 오류 두 가지 — 두 코드 모두 <strong>컴파일되고 그럴듯한 답을 출력하지만 틀렸습니다</strong>. 그리디의 오류는 예외가 아니라 "조용히 손해 보는 답"으로 나타나기 때문에 더 위험합니다. 먼저 코드를 읽고 무엇이 잘못됐는지 생각한 뒤 해설을 여세요.</p>
+                <p class="lecture-lead">그리디에서 초보자가 자주 만드는 오류 — 이 코드는 <strong>컴파일되고 그럴듯한 답을 출력하지만 틀렸습니다</strong>. 그리디의 오류는 예외가 아니라 "조용히 손해 보는 답"으로 나타나기 때문에 더 위험합니다. 먼저 코드를 읽고 무엇이 잘못됐는지 생각한 뒤 해설을 여세요.</p>
 
                 <article class="bug-card">
                     <h3 class="bug-card__title">오류 1 — 작은 동전부터 순회하는 거스름돈</h3>
@@ -512,66 +358,6 @@ public class Item {
                         </details>
                     </div>
                 </article>
-
-                <article class="bug-card">
-                    <h3 class="bug-card__title">오류 2 — 안 들어가는 물건에서 담기를 끝내는 배낭</h3>
-                    <div class="bug-card__body">
-                        <article class="code-card">
-                            <header class="code-card__header">
-                                <div class="code-card__info">
-                                    <span class="code-card__language">Java</span>
-                                    <strong class="code-card__filename">BuggyBreakPack.java (오류 있음)</strong>
-                                </div>
-                                <button type="button" class="copy-code-button" data-copy-target="code-bug2" aria-label="오류 2 코드 복사">코드 복사</button>
-                            </header>
-                            <pre><code id="code-bug2" class="language-java">public class BuggyBreakPack {
-
-    // Item 클래스는 같은 폴더의 Item.java에 정의되어 있다.
-
-    /** 0-1 배낭 그리디: sorted는 무게당 가치가 큰 순서로 이미 정렬되어 있다. */
-    static int greedyPack(Item[] sorted, int capacity) {
-        int totalWeight = 0;
-        int totalValue = 0;
-
-        for (Item item : sorted) {
-            if (totalWeight + item.weight &lt;= capacity) {
-                totalWeight += item.weight;
-                totalValue += item.value;
-            } else {
-                break;   // 안 들어가는 물건을 만나면 담기를 끝낸다
-            }
-        }
-        return totalValue;
-    }
-
-    public static void main(String[] args) {
-        Item[] sorted = {
-            new Item("물건1", 5, 50),    // 무게당 10
-            new Item("물건3", 20, 140),  // 무게당 7
-            new Item("물건2", 10, 60)    // 무게당 6
-        };
-
-        System.out.println("배낭 20g → 총 가치 " + greedyPack(sorted, 20) + "원");
-    }
-}</code></pre>
-                        </article>
-                        <details class="answer-box" data-locked-until-complete>
-                            <summary>발생하는 문제와 수정 방법 확인</summary>
-                            <div class="answer-box__content">
-                                <ul>
-                                    <li><strong>발생하는 문제:</strong> 실행하면 <code>배낭 20g → 총 가치 50원</code>이 출력됨 — 같은 기준의 올바른 그리디는 110원(물건1 + 물건2)</li>
-                                    <li><strong>원인:</strong> 물건1(5g)을 담은 뒤 물건3(20g)이 안 들어가자 <code>break</code>로 반복을 끝냄. 하지만 뒤에 남은 물건2(10g)는 <strong>들어갈 수 있었는데</strong> 검토조차 못 함. 안 들어가는 물건은 <strong>그 물건만 건너뛰는 것</strong>이지 담기를 끝내는 것이 아님</li>
-                                    <li><strong>수정 방법:</strong> <code>else { break; }</code>를 없애고 다음 물건으로 넘어감(<code>continue</code>와 같은 효과).</li>
-                                </ul>
-                                <pre class="quiz-code">if (totalWeight + item.weight &lt;= capacity) {
-    totalWeight += item.weight;
-    totalValue += item.value;
-}   // 안 들어가면 아무것도 하지 않고 다음 물건으로</pre>
-                                <p>수정 후에는 110원이 출력됩니다.</p>
-                            </div>
-                        </details>
-                    </div>
-                </article>
             </section>
 
             <!-- 8. 복잡도 및 특성 분석 -->
@@ -592,15 +378,10 @@ public class Item {
                         </tbody>
                     </table>
                 </div>
-                <ul>
-                    <li>06 실습 코드의 정렬은 4강 삽입 정렬(O(n²))이라 이 부분은 <code>Arrays.sort</code>로 바꾸면 O(n log n)까지 줄어듦</li>
-                    <li>그리디 선택 부분은 각 물건을 <strong>한 번씩만</strong> 보고 되돌아가지 않으므로 <code>O(n)</code></li>
-                </ul>
 
                 <h3>공간 복잡도 — 메모리를 얼마나 더 쓰는가?</h3>
                 <ul>
                     <li>거스름돈 그리디: 남은 금액·합계 변수 몇 개 → <code>O(1)</code></li>
-                    <li>배낭 그리디: 정렬된 복사본 배열 → <code>O(n)</code> (제자리 정렬이면 <code>O(1)</code>)</li>
                 </ul>
                 <div class="note-box">
                     <span class="note-box__title">한 줄 정리 — 빠른 것은 확실, 맞는지는 문제가 결정</span>
@@ -635,15 +416,7 @@ public class Item {
                     <em>반례는 하나가 아닙니다 — 배수 관계가 깨진 동전 체계에서는 그리디가 자주 틀립니다.</em>
                 </p>
 
-                <h3>실습 2 — 데이터 변경</h3>
-                <p>
-                    <code>KnapsackComplete.java</code>의 <strong>데이터 B</strong>에서 배낭 용량을 30에서 <strong>25</strong>로 바꿔 보세요
-                    (<code>greedyPack</code> 호출의 <code>30</code>을 모두 <code>25</code>로).
-                    이번에는 무게당 가치 순 그리디도 물건1 + 물건3 = 무게 25, <strong>가치 190</strong>이 되어 두 그리디가 같아지고, 이 값은 최적과도 같습니다.
-                    <em>반례는 데이터와 용량에 따라 나타났다 사라집니다 — 그래서 "한 번 맞았다"는 증명이 되지 못합니다.</em>
-                </p>
-
-                <h3>실습 3 — 코드 완성</h3>
+                <h3>실습 2 — 코드 완성</h3>
                 <p>아래 클래스의 TODO를 채워 <strong>그리디 거스름돈 주기</strong>를 완성하세요. 완성 전에도 컴파일과 실행은 됩니다(동전 0개로 출력).</p>
                 <article class="code-card">
                     <header class="code-card__header">
@@ -680,7 +453,7 @@ public class Item {
 }</code></pre>
                 </article>
                 <details class="answer-box" data-locked-until-complete>
-                    <summary>실습 3 정답 확인</summary>
+                    <summary>실습 2 정답 확인</summary>
                     <div class="answer-box__content">
                         <pre class="quiz-code">static int countCoins(int amount) {
     int remaining = amount;
@@ -705,62 +478,69 @@ public class Item {
             <section class="lesson-section lesson-section--assignment" id="sec-final" aria-labelledby="h-final">
                 <h2 id="h-final" data-toc-label="최종 프로그램 작성 문제"><span class="section-no">11</span>최종 프로그램 작성 문제</h2>
 
-                <h3>문제 제목 — 캠핑 짐 싸기 도우미</h3>
+                <h3>문제 제목 — 동전 체계 검증기</h3>
 
                 <h3>문제 배경</h3>
                 <p>
-                    동아리 캠핑을 앞두고 배낭 용량은 <strong>50kg</strong>인데 챙기고 싶은 장비는 그보다 많습니다.
-                    총무가 부탁합니다. "장비마다 필요도 점수를 매겼어. <strong>'무게당 점수가 높은 것부터'</strong> 싸는 방법으로 짐을 싸 주고,
-                    어떤 장비를 담고 어떤 장비를 뺐는지 <strong>이유까지 출력</strong>해 줘."
-                    <em>오늘 배운 0-1 배낭 그리디를 그대로 적용하면 됩니다.</em>
+                    카페 키오스크에 해외 지점용 동전 체계를 추가하려고 합니다. 설정 파일에는 동전이 <strong>뒤죽박죽 순서</strong>로 들어 있습니다.
+                    팀장이 부탁합니다. "동전을 큰 것부터 정렬해서 <strong>'큰 동전부터'</strong> 거슬러 주고, 작은 금액에서는 그 답이 정말 최소 개수인지
+                    <strong>완전 탐색으로 검증</strong>까지 해 줘."
+                    <em>오늘 배운 그리디 거스름돈과 반례 검증을 하나로 묶으면 됩니다.</em>
                 </p>
 
                 <h3>프로그램 목표</h3>
-                <p>장비 목록을 무게당 점수 순으로 정렬한 뒤, 앞에서부터 들어가는 장비를 담는 그리디 선택 과정과 총 점수를 출력하는 콘솔 프로그램을 완성합니다.</p>
+                <p>동전 배열을 내림차순으로 정렬한 뒤 그리디로 거스름돈을 계산하고, 금액이 작으면 완전 탐색 결과와 비교해 그리디가 최적인지 출력하는 콘솔 프로그램을 완성합니다.</p>
 
                 <h3>필수 요구사항</h3>
                 <ol>
-                    <li><code>sortByRatio(Item[] items)</code> — 무게당 점수(<code>value / weight</code>) 내림차순 정렬을 <strong>삽입 정렬로 직접</strong> 구현한다. (원본 배열은 바꾸지 않고 복사본을 정렬)</li>
-                    <li><code>greedyPack(Item[] sorted, int capacity)</code> — 정렬된 순서대로 검토하며 들어가면 담고 아니면 건너뛴다. 각 결정을 출력하고 총 점수를 반환한다.</li>
-                    <li>건너뛸 때는 이유(현재 무게 + 장비 무게 &gt; 용량)를 함께 출력한다.</li>
-                    <li>마지막 줄에 그리디로 싼 짐의 총 점수를 출력한다.</li>
+                    <li><code>sortDesc(int[] coins)</code> — 동전을 큰 것부터(내림차순) <strong>삽입 정렬로 직접</strong> 정렬한다. (원본 배열은 바꾸지 않고 복사본을 정렬)</li>
+                    <li><code>greedyChange(int amount, int[] sorted)</code> — 큰 동전부터 최대한 사용하고, 사용한 동전을 <code>  500원 x 2개</code> 형식으로 출력한 뒤 총 개수를 반환한다.</li>
+                    <li>금액이 <code>VERIFY_LIMIT</code>(30원) <strong>이하</strong>이면 <code>bruteForceChange</code>로 최적 개수를 구해 그리디와 비교한 결과를 출력한다.</li>
+                    <li>금액이 30원보다 크면 검증을 생략한다고 출력한다 (완전 탐색은 금액이 커지면 매우 느려짐).</li>
                 </ol>
 
                 <h3>입력 데이터</h3>
-                <pre class="quiz-code">배낭 용량 50kg, 장비 4개 (이름, 무게, 필요도 점수):
-코펠(30kg, 120점), 텐트(10kg, 60점), 간식(15kg, 50점), 침낭(20kg, 100점)</pre>
+                <pre class="quiz-code">한국 동전 {10, 500, 100, 50}으로 1260원
+12원 동전 체계 {1, 12, 5, 10}으로 16원
+12원 동전 체계 {1, 12, 5, 10}으로 24원</pre>
 
                 <h3>예상 출력</h3>
-                <pre class="quiz-code">== 캠핑 짐 싸기 도우미 (배낭 용량 50kg) ==
+                <pre class="quiz-code">== 한국 동전 · 1260원 ==
+동전 순서: 500 100 50 10
+  500원 x 2개
+  100원 x 2개
+  50원 x 1개
+  10원 x 1개
+그리디: 6개
+[검증] 금액이 커서 생략
 
-[1단계] 무게당 점수 순 정렬
-텐트 (10kg, 60점, 무게당 6.0)
-침낭 (20kg, 100점, 무게당 5.0)
-코펠 (30kg, 120점, 무게당 4.0)
-간식 (15kg, 50점, 무게당 3.3)
+== 12원 동전 체계 · 16원 ==
+동전 순서: 12 10 5 1
+  12원 x 1개
+  1원 x 4개
+그리디: 5개
+[검증] 최적은 3개 — 그리디가 2개 더 씀 ✗
 
-[2단계] 그리디 선택 과정
-담기: 텐트 → 10kg, 60점
-담기: 침낭 → 30kg, 160점
-건너뜀: 코펠 — 30 + 30 = 60kg &gt; 50kg
-담기: 간식 → 45kg, 210점
-
-[결과] 그리디로 싼 짐의 총 점수: 210점</pre>
+== 12원 동전 체계 · 24원 ==
+동전 순서: 12 10 5 1
+  12원 x 2개
+그리디: 2개
+[검증] 최적과 같음 ✓</pre>
 
                 <h3>제한 조건</h3>
                 <ul>
-                    <li>장비는 1개 이상 20개 이하, 무게·점수는 1 이상의 정수.</li>
-                    <li>무게의 합이 용량과 <strong>정확히 같아도</strong> 담을 수 있어야 한다.</li>
-                    <li>정렬은 반복문으로 직접 구현한다(<code>Arrays.sort</code> 사용 금지). 그리디 선택은 목록을 한 번만 순회해야 한다.</li>
-                    <li>용량에 안 들어가는 장비가 있어도 <strong>뒤의 작은 장비는 계속 검토</strong>해야 한다(<code>break</code> 금지).</li>
+                    <li>동전은 1종류 이상 10종류 이하, 액면가는 1 이상의 정수이며 <strong>1원 동전이 반드시 포함</strong>된다 (어떤 금액이든 거슬러 줄 수 있음).</li>
+                    <li>정렬은 반복문으로 직접 구현한다(<code>Arrays.sort</code> 사용 금지).</li>
+                    <li>그리디 계산은 동전 배열을 <strong>한 번만 순회</strong>해야 한다.</li>
+                    <li>금액이 정확히 30원이어도 검증해야 한다(<code>&lt;=</code>).</li>
                 </ul>
 
                 <h3>구현 단계 안내</h3>
                 <ol>
-                    <li>아래 <code>Item</code> 클래스와 시작 코드를 실행해 현재 출력(정렬 안 됨, 담기 없음)을 확인한다.</li>
-                    <li>TODO 1: <code>sortByRatio</code>를 완성한다 — 06 실습 코드의 <code>sortDesc</code>와 같은 삽입 정렬 구조.</li>
-                    <li>TODO 2: <code>greedyPack</code>을 완성한다 — 경계(<code>&lt;=</code>)와 건너뛸 때의 출력 형식에 주의한다.</li>
-                    <li>TODO 3: 총 점수를 출력하는 [결과] 줄을 완성한다.</li>
+                    <li>아래 시작 코드를 실행해 현재 출력(정렬 안 됨, 동전 0개)을 확인한다.</li>
+                    <li>TODO 1: <code>sortDesc</code>를 완성한다 — 4강 삽입 정렬에서 비교 방향만 바꿔 큰 값이 앞에 오게 한다.</li>
+                    <li>TODO 2: <code>greedyChange</code>를 완성한다 — 06 실습 코드의 나눗셈(<code>/</code>)과 나머지(<code>%</code>) 구조를 그대로 쓴다.</li>
+                    <li>TODO 3: <code>runCase</code>의 검증 부분을 완성한다 — 금액 조건(<code>&lt;=</code>)과 출력 형식에 주의한다.</li>
                     <li>예상 출력과 줄 단위로 비교하고, 아래 테스트 데이터를 모두 확인한다.</li>
                 </ol>
 
@@ -769,80 +549,68 @@ public class Item {
                     <header class="code-card__header">
                         <div class="code-card__info">
                             <span class="code-card__language">Java</span>
-                            <strong class="code-card__filename">Item.java</strong>
+                            <strong class="code-card__filename">ChangeStarter.java</strong>
                         </div>
-                        <button type="button" class="copy-code-button" data-copy-target="code-final-item" aria-label="Item.java 코드 복사">코드 복사</button>
+                        <button type="button" class="copy-code-button" data-copy-target="code-starter" aria-label="ChangeStarter.java 코드 복사">코드 복사</button>
                     </header>
-                    <pre><code id="code-final-item" class="language-java">/** 배낭에 넣을 물건 정보를 담는 작은 기록용 클래스 */
-public class Item {
-    String name;
-    int weight;   // 무게
-    int value;    // 가치
+                    <pre><code id="code-starter" class="language-java">public class ChangeStarter {
 
-    Item(String name, int weight, int value) {
-        this.name = name;
-        this.weight = weight;
-        this.value = value;
-    }
-}</code></pre>
-                </article>
-                <article class="code-card">
-                    <header class="code-card__header">
-                        <div class="code-card__info">
-                            <span class="code-card__language">Java</span>
-                            <strong class="code-card__filename">PackingStarter.java</strong>
-                        </div>
-                        <button type="button" class="copy-code-button" data-copy-target="code-starter" aria-label="PackingStarter.java 코드 복사">코드 복사</button>
-                    </header>
-                    <pre><code id="code-starter" class="language-java">public class PackingStarter {
+    /** 완전 탐색은 금액이 커지면 매우 느려지므로 이 금액 이하에서만 검증한다. */
+    static final int VERIFY_LIMIT = 30;
 
-    // Item 클래스는 같은 폴더의 Item.java에 정의되어 있다.
-
-    static double ratio(Item item) {
-        return (double) item.value / item.weight;
-    }
-
-    /** TODO 1: 무게당 가치(ratio)가 큰 순서로 정렬한 복사본을 반환한다 (삽입 정렬). */
-    static Item[] sortByRatio(Item[] items) {
-        Item[] sorted = items.clone();
-        // TODO: 삽입 정렬 — 비교 기준만 ratio(...)로, 큰 것이 앞에 오도록(내림차순)
+    /** TODO 1: 동전을 큰 것부터(내림차순) 정렬한 복사본을 반환한다 (삽입 정렬). */
+    static int[] sortDesc(int[] coins) {
+        int[] sorted = coins.clone();
+        // TODO: 삽입 정렬 — 큰 값이 앞에 오도록(내림차순)
         return sorted;
     }
 
-    /** TODO 2: 정렬된 순서대로 보며, 남은 용량에 들어가면 담고 아니면 건너뛴다. 총 점수를 반환한다. */
-    static int greedyPack(Item[] sorted, int capacity) {
-        int totalWeight = 0;
-        int totalValue = 0;
-        // TODO: 담을 때  "담기: 텐트 → 10kg, 60점"
-        //       건너뛸 때 "건너뜀: 코펠 — 30 + 30 = 60kg &gt; 50kg"  형식으로 출력
-        return totalValue;
+    /** TODO 2: 큰 동전부터 최대한 사용해 총 동전 수를 반환한다. */
+    static int greedyChange(int amount, int[] sorted) {
+        int totalCount = 0;
+        int remaining = amount;
+        // TODO: 사용한 동전은 "  500원 x 2개" 형식으로 출력 (0개인 동전은 출력하지 않음)
+        return totalCount;
+    }
+
+    /** 검증용 완전 탐색 (06 실습 코드와 같음) — 이미 완성되어 있다. */
+    static int bruteForceChange(int amount, int[] coins) {
+        if (amount == 0) {
+            return 0;
+        }
+        int best = Integer.MAX_VALUE;
+        for (int coin : coins) {
+            if (coin &lt;= amount) {
+                best = Math.min(best, 1 + bruteForceChange(amount - coin, coins));
+            }
+        }
+        return best;
+    }
+
+    static void runCase(String title, int[] coins, int amount) {
+        System.out.println("== " + title + " · " + amount + "원 ==");
+        int[] sorted = sortDesc(coins);
+
+        System.out.print("동전 순서:");
+        for (int coin : sorted) {
+            System.out.print(" " + coin);
+        }
+        System.out.println();
+
+        int greedy = greedyChange(amount, sorted);
+        System.out.println("그리디: " + greedy + "개");
+
+        // TODO 3: amount가 VERIFY_LIMIT 이하이면 bruteForceChange로 최적 개수를 구해
+        //         같으면 "[검증] 최적과 같음 ✓",
+        //         다르면 "[검증] 최적은 3개 — 그리디가 2개 더 씀 ✗" 형식으로 출력한다.
+        //         VERIFY_LIMIT보다 크면 "[검증] 금액이 커서 생략"을 출력한다.
+        System.out.println();
     }
 
     public static void main(String[] args) {
-        Item[] items = {
-            new Item("코펠", 30, 120),
-            new Item("텐트", 10, 60),
-            new Item("간식", 15, 50),
-            new Item("침낭", 20, 100)
-        };
-        int capacity = 50;
-
-        System.out.println("== 캠핑 짐 싸기 도우미 (배낭 용량 " + capacity + "kg) ==");
-
-        System.out.println();
-        System.out.println("[1단계] 무게당 점수 순 정렬");
-        Item[] sorted = sortByRatio(items);
-        for (Item item : sorted) {
-            System.out.println(item.name + " (" + item.weight + "kg, " + item.value + "점, 무게당 "
-                    + String.format("%.1f", ratio(item)) + ")");
-        }
-
-        System.out.println();
-        System.out.println("[2단계] 그리디 선택 과정");
-        int total = greedyPack(sorted, capacity);
-
-        System.out.println();
-        // TODO 3: "[결과] 그리디로 싼 짐의 총 점수: 210점" 형식으로 total을 출력한다.
+        runCase("한국 동전", new int[]{10, 500, 100, 50}, 1260);
+        runCase("12원 동전 체계", new int[]{1, 12, 5, 10}, 16);
+        runCase("12원 동전 체계", new int[]{1, 12, 5, 10}, 24);
     }
 }</code></pre>
                 </article>
@@ -856,23 +624,23 @@ public class Item {
                         <tbody>
                             <tr>
                                 <td>일반 데이터</td>
-                                <td>기본 장비 4개, 용량 50kg</td>
-                                <td>텐트, 침낭, 간식 → 총 210점</td>
+                                <td>한국 동전, 1260원</td>
+                                <td>그리디 6개 — 검증 생략</td>
                             </tr>
                             <tr>
-                                <td>특수 데이터</td>
-                                <td>기본 장비 4개, 용량 100kg (전부 들어감)</td>
-                                <td>총 330점 — 모든 장비 담기</td>
-                            </tr>
-                            <tr>
-                                <td>경계 조건</td>
-                                <td>기본 장비 4개, 용량 30kg (텐트 10 + 침낭 20 = 정확히 30kg)</td>
-                                <td>총 160점 — 합이 용량과 같아도 담겨야 함(<code>&lt;=</code>)</td>
+                                <td>반례 데이터</td>
+                                <td>12원 동전 체계, 20원</td>
+                                <td>그리디 5개(12 + 5 + 1×3), 최적 2개(10×2) — "그리디가 3개 더 씀 ✗"</td>
                             </tr>
                             <tr>
                                 <td>경계 조건</td>
-                                <td>기본 장비 4개, 용량 5kg (하나도 안 들어감)</td>
-                                <td>총 0점 — 전부 "건너뜀"</td>
+                                <td>12원 동전 체계, 30원 (검증 한계와 같음)</td>
+                                <td>그리디 4개(12×2 + 5 + 1), 최적 3개(10×3) — 30원도 검증되어야 함(<code>&lt;=</code>)</td>
+                            </tr>
+                            <tr>
+                                <td>경계 조건</td>
+                                <td>12원 동전 체계, 0원</td>
+                                <td>동전 출력 없이 "그리디: 0개", "[검증] 최적과 같음 ✓"</td>
                             </tr>
                         </tbody>
                     </table>
@@ -882,17 +650,17 @@ public class Item {
                 <ul class="checklist">
                     <li><input type="checkbox" id="check1"><label for="check1">프로그램이 컴파일되는가?</label></li>
                     <li><input type="checkbox" id="check2"><label for="check2">정렬을 라이브러리 없이 삽입 정렬로 직접 구현했는가?</label></li>
-                    <li><input type="checkbox" id="check3"><label for="check3">정렬 결과가 텐트 → 침낭 → 코펠 → 간식 순(무게당 점수 내림차순)인가?</label></li>
-                    <li><input type="checkbox" id="check4"><label for="check4">코펠이 건너뛰어진 뒤에도 간식(15kg)이 검토되어 담기는가? (<code>break</code>를 쓰지 않았는가)</label></li>
-                    <li><input type="checkbox" id="check5"><label for="check5">무게의 합이 용량과 정확히 같은 경우(용량 30kg)도 담기는가? (<code>&lt;=</code>)</label></li>
-                    <li><input type="checkbox" id="check6"><label for="check6">무게당 점수를 정수 나눗셈이 아니라 <code>(double)</code> 변환으로 계산했는가?</label></li>
+                    <li><input type="checkbox" id="check3"><label for="check3">"동전 순서"가 큰 동전부터(500 100 50 10, 12 10 5 1) 출력되는가?</label></li>
+                    <li><input type="checkbox" id="check4"><label for="check4">0개인 동전(예: 16원의 10원·5원)은 출력하지 않는가?</label></li>
+                    <li><input type="checkbox" id="check5"><label for="check5">금액이 정확히 30원인 경우도 검증되는가? (<code>&lt;=</code>)</label></li>
+                    <li><input type="checkbox" id="check6"><label for="check6">원본 동전 배열을 바꾸지 않고 복사본(<code>clone()</code>)을 정렬했는가?</label></li>
                 </ul>
 
                 <h3>추가 도전 과제</h3>
                 <ol>
-                    <li><strong>그리디의 한계 확인:</strong> 기본 데이터에서 <strong>코펠 + 침낭 = 50kg, 220점</strong>이 그리디의 210점보다 높습니다. 손으로 계산해 확인하고, 그리디가 코펠을 놓친 이유를 설명해 보세요.</li>
-                    <li><strong>기준 실험:</strong> 정렬 기준을 "점수가 높은 순"으로 바꾸면 기본 데이터에서 몇 점이 나오는지 실험해 보세요. (코펠 + 침낭 = 220점)</li>
-                    <li><strong>반례 찾기:</strong> 장비의 무게·점수를 바꿔 가며 "무게당 점수 그리디가 최적이 아닌" 데이터를 직접 만들어 보세요.</li>
+                    <li><strong>반례 목록 만들기:</strong> 12원 동전 체계에서 1원부터 30원까지 모든 금액을 검사해, 그리디가 최적이 아닌 금액을 전부 출력해 보세요.</li>
+                    <li><strong>나만의 동전 체계:</strong> 동전 체계를 {1, 3, 4}로 바꾸면 6원에서 그리디는 몇 개, 최적은 몇 개인지 확인해 보세요. (그리디 3개: 4 + 1 + 1, 최적 2개: 3 + 3)</li>
+                    <li><strong>배수 관계 확인:</strong> 큰 동전이 바로 아래 동전의 배수인지 검사하는 메서드를 만들고, 한국 동전과 12원 동전 체계의 결과를 비교해 보세요.</li>
                 </ol>
 
                 <h3>정답과 해설</h3>
@@ -906,25 +674,22 @@ public class Item {
                             <header class="code-card__header">
                                 <div class="code-card__info">
                                     <span class="code-card__language">Java</span>
-                                    <strong class="code-card__filename">PackingSolution.java</strong>
+                                    <strong class="code-card__filename">ChangeSolution.java</strong>
                                 </div>
-                                <button type="button" class="copy-code-button" data-copy-target="code-solution" aria-label="PackingSolution.java 코드 복사">코드 복사</button>
+                                <button type="button" class="copy-code-button" data-copy-target="code-solution" aria-label="ChangeSolution.java 코드 복사">코드 복사</button>
                             </header>
-                            <pre><code id="code-solution" class="language-java">public class PackingSolution {
+                            <pre><code id="code-solution" class="language-java">public class ChangeSolution {
 
-    // Item 클래스는 같은 폴더의 Item.java에 정의되어 있다.
+    /** 완전 탐색은 금액이 커지면 매우 느려지므로 이 금액 이하에서만 검증한다. */
+    static final int VERIFY_LIMIT = 30;
 
-    static double ratio(Item item) {
-        return (double) item.value / item.weight;
-    }
-
-    /** 무게당 가치(value/weight)가 큰 순서로 정렬한 복사본 — 삽입 정렬 */
-    static Item[] sortByRatio(Item[] items) {
-        Item[] sorted = items.clone();
+    /** 동전을 큰 것부터(내림차순) 정렬한 복사본 — 삽입 정렬 */
+    static int[] sortDesc(int[] coins) {
+        int[] sorted = coins.clone();
         for (int i = 1; i &lt; sorted.length; i++) {
-            Item cur = sorted[i];
+            int cur = sorted[i];
             int j = i - 1;
-            while (j &gt;= 0 &amp;&amp; ratio(sorted[j]) &lt; ratio(cur)) {
+            while (j &gt;= 0 &amp;&amp; sorted[j] &lt; cur) {
                 sorted[j + 1] = sorted[j];
                 j--;
             }
@@ -933,49 +698,66 @@ public class Item {
         return sorted;
     }
 
-    /** 그리디: 정렬된 순서대로 보며, 남은 용량에 들어가면 담고 아니면 건너뛴다. */
-    static int greedyPack(Item[] sorted, int capacity) {
-        int totalWeight = 0;
-        int totalValue = 0;
+    /** 그리디: 큰 동전부터 최대한 사용하고, 사용한 동전을 출력한다. */
+    static int greedyChange(int amount, int[] sorted) {
+        int totalCount = 0;
+        int remaining = amount;
 
-        for (Item item : sorted) {
-            if (totalWeight + item.weight &lt;= capacity) {
-                totalWeight += item.weight;
-                totalValue += item.value;
-                System.out.println("담기: " + item.name + " → " + totalWeight + "kg, " + totalValue + "점");
-            } else {
-                System.out.println("건너뜀: " + item.name + " — " + totalWeight + " + " + item.weight
-                        + " = " + (totalWeight + item.weight) + "kg &gt; " + capacity + "kg");
+        for (int coin : sorted) {
+            int count = remaining / coin;
+            if (count &gt; 0) {
+                System.out.println("  " + coin + "원 x " + count + "개");
+            }
+            totalCount += count;
+            remaining = remaining % coin;
+        }
+        return totalCount;
+    }
+
+    /** 검증용 완전 탐색 (06 실습 코드와 같음) */
+    static int bruteForceChange(int amount, int[] coins) {
+        if (amount == 0) {
+            return 0;
+        }
+        int best = Integer.MAX_VALUE;
+        for (int coin : coins) {
+            if (coin &lt;= amount) {
+                best = Math.min(best, 1 + bruteForceChange(amount - coin, coins));
             }
         }
-        return totalValue;
+        return best;
+    }
+
+    static void runCase(String title, int[] coins, int amount) {
+        System.out.println("== " + title + " · " + amount + "원 ==");
+        int[] sorted = sortDesc(coins);
+
+        System.out.print("동전 순서:");
+        for (int coin : sorted) {
+            System.out.print(" " + coin);
+        }
+        System.out.println();
+
+        int greedy = greedyChange(amount, sorted);
+        System.out.println("그리디: " + greedy + "개");
+
+        if (amount &lt;= VERIFY_LIMIT) {
+            int best = bruteForceChange(amount, sorted);
+            if (greedy == best) {
+                System.out.println("[검증] 최적과 같음 ✓");
+            } else {
+                System.out.println("[검증] 최적은 " + best + "개 — 그리디가 " + (greedy - best) + "개 더 씀 ✗");
+            }
+        } else {
+            System.out.println("[검증] 금액이 커서 생략");
+        }
+        System.out.println();
     }
 
     public static void main(String[] args) {
-        Item[] items = {
-            new Item("코펠", 30, 120),
-            new Item("텐트", 10, 60),
-            new Item("간식", 15, 50),
-            new Item("침낭", 20, 100)
-        };
-        int capacity = 50;
-
-        System.out.println("== 캠핑 짐 싸기 도우미 (배낭 용량 " + capacity + "kg) ==");
-
-        System.out.println();
-        System.out.println("[1단계] 무게당 점수 순 정렬");
-        Item[] sorted = sortByRatio(items);
-        for (Item item : sorted) {
-            System.out.println(item.name + " (" + item.weight + "kg, " + item.value + "점, 무게당 "
-                    + String.format("%.1f", ratio(item)) + ")");
-        }
-
-        System.out.println();
-        System.out.println("[2단계] 그리디 선택 과정");
-        int total = greedyPack(sorted, capacity);
-
-        System.out.println();
-        System.out.println("[결과] 그리디로 싼 짐의 총 점수: " + total + "점");
+        runCase("한국 동전", new int[]{10, 500, 100, 50}, 1260);
+        runCase("12원 동전 체계", new int[]{1, 12, 5, 10}, 16);
+        runCase("12원 동전 체계", new int[]{1, 12, 5, 10}, 24);
     }
 }</code></pre>
                         </article>
@@ -987,51 +769,56 @@ public class Item {
                                 </div>
                                 <button type="button" class="copy-code-button" data-copy-target="out-solution" aria-label="정답 코드 실행 결과 복사">복사</button>
                             </header>
-                            <pre><code id="out-solution">== 캠핑 짐 싸기 도우미 (배낭 용량 50kg) ==
+                            <pre><code id="out-solution">== 한국 동전 · 1260원 ==
+동전 순서: 500 100 50 10
+  500원 x 2개
+  100원 x 2개
+  50원 x 1개
+  10원 x 1개
+그리디: 6개
+[검증] 금액이 커서 생략
 
-[1단계] 무게당 점수 순 정렬
-텐트 (10kg, 60점, 무게당 6.0)
-침낭 (20kg, 100점, 무게당 5.0)
-코펠 (30kg, 120점, 무게당 4.0)
-간식 (15kg, 50점, 무게당 3.3)
+== 12원 동전 체계 · 16원 ==
+동전 순서: 12 10 5 1
+  12원 x 1개
+  1원 x 4개
+그리디: 5개
+[검증] 최적은 3개 — 그리디가 2개 더 씀 ✗
 
-[2단계] 그리디 선택 과정
-담기: 텐트 → 10kg, 60점
-담기: 침낭 → 30kg, 160점
-건너뜀: 코펠 — 30 + 30 = 60kg &gt; 50kg
-담기: 간식 → 45kg, 210점
-
-[결과] 그리디로 싼 짐의 총 점수: 210점</code></pre>
+== 12원 동전 체계 · 24원 ==
+동전 순서: 12 10 5 1
+  12원 x 2개
+그리디: 2개
+[검증] 최적과 같음 ✓</code></pre>
                         </article>
 
                         <h4>구현 순서와 핵심 알고리즘 적용 부분</h4>
                         <ol>
-                            <li><code>sortByRatio</code>는 4강 삽입 정렬에서 비교 기준만 <code>ratio(...)</code>로 바꾼 것입니다.
-                                그리디의 성패를 가르는 <strong>"최선의 정의"</strong>가 이 한 줄에 들어 있습니다.</li>
-                            <li><code>greedyPack</code>의 <code>&lt;=</code>가 "무게의 합이 용량과 같아도 담는다"를 구현하고, <code>else</code>에서 <strong>건너뛰기만</strong> 하는 것이
-                                "뒤의 작은 장비도 계속 검토"를 보장합니다. 목록을 <strong>한 번만 순회</strong>하며 되돌아가지 않는 것이 그리디의 특징입니다.</li>
-                            <li>코펠(30kg)이 건너뛰어진 뒤 간식(15kg)이 담겨 210점이 되지만, 코펠 + 침낭을 골랐다면 <strong>220점</strong>입니다.
-                                텐트(무게당 6.0)를 먼저 집은 "지금의 최선"이 더 좋은 조합을 막은 것 — 0-1 배낭에서 그리디가 최적을 보장하지 못하는 이유입니다.</li>
+                            <li><code>sortDesc</code>는 4강 삽입 정렬에서 비교를 <code>sorted[j] &lt; cur</code>로 바꿔 큰 값이 앞에 오게 한 것입니다.
+                                그리디의 <strong>"최선의 정의"</strong>(가장 큰 동전)가 이 정렬 순서로 정해집니다.</li>
+                            <li><code>greedyChange</code>는 정렬된 동전을 <strong>한 번만 순회</strong>하며 몫(<code>/</code>)만큼 쓰고 나머지(<code>%</code>)를 다음 동전으로 넘깁니다. 되돌아가지 않는 것이 그리디의 특징입니다.</li>
+                            <li>16원에서는 12원을 먼저 집은 "지금의 최선"이 10 + 5 + 1을 막아 2개를 더 썼고, 24원에서는 12원 2개가 그대로 최적이었습니다.
+                                <strong>같은 동전 체계라도 금액에 따라 맞기도 틀리기도</strong> 하므로, 작은 금액부터 검증하는 습관이 중요합니다.</li>
                         </ol>
 
                         <h4>복잡도 분석</h4>
                         <ul>
-                            <li>삽입 정렬 O(n²) + 그리디 선택 O(n) = 전체 <strong>O(n²)</strong>. <code>Arrays.sort</code>로 바꾸면 O(n log n)까지 줄어듭니다.</li>
-                            <li>정렬된 복사본 배열을 쓰므로 공간은 O(n)입니다.</li>
+                            <li>삽입 정렬 O(m²) + 그리디 계산 O(m) — m은 동전 종류 수라 매우 작습니다.</li>
+                            <li>검증용 완전 탐색은 금액에 대해 지수 시간이라 <code>VERIFY_LIMIT</code>로 작은 금액에만 사용합니다.</li>
                         </ul>
 
                         <h4>자주 발생하는 오류</h4>
                         <ul>
-                            <li>무게당 가치를 <code>value / weight</code>의 <strong>정수 나눗셈</strong>으로 계산하는 경우 — 3.3과 3.0이 같아져 정렬 순서가 틀어질 수 있습니다. <code>(double)</code> 형변환이 필요합니다.</li>
-                            <li><code>&lt;=</code> 대신 <code>&lt;</code>를 쓰는 경우 — 용량 30kg 경계 테스트에서 침낭이 탈락합니다.</li>
-                            <li>안 들어가는 물건에서 <code>break</code>하는 경우 — 오류 2에서 봤듯 뒤의 담을 수 있는 물건을 놓칩니다.</li>
-                            <li>정렬을 오름차순으로 하는 경우 — 무게당 가치가 <strong>낮은</strong> 물건부터 담게 됩니다.</li>
+                            <li>정렬을 오름차순으로 하는 경우 — 오류 1처럼 1원(또는 10원)부터 써서 동전 수가 폭증합니다.</li>
+                            <li><code>&lt;=</code> 대신 <code>&lt;</code>를 쓰는 경우 — 30원 경계 테스트에서 검증이 생략됩니다.</li>
+                            <li><code>sortDesc</code>에서 <code>clone()</code> 없이 원본 배열을 정렬하는 경우 — 호출한 쪽의 배열 순서까지 바뀝니다.</li>
+                            <li>정렬된 배열이 아니라 원본 <code>coins</code>를 <code>greedyChange</code>에 넘기는 경우 — 정렬한 의미가 없어집니다.</li>
                         </ul>
 
                         <h4>다른 해결 방법</h4>
                         <p>
-                            통째로만 담아야 하면서 최적이 필요하다면 11강의 <strong>동적 계획법</strong>이
-                            부분 문제의 답을 저장해 풀어 줍니다. <em>그리디는 빠르지만 최적이 보장되지 않는 해법입니다.</em>
+                            어떤 동전 체계에서도 최소 개수가 필요하다면 11강의 <strong>동적 계획법</strong>이
+                            "1원부터 각 금액의 최소 동전 수"를 표에 채워 큰 금액까지 빠르게 풀어 줍니다. <em>그리디는 빠르지만 동전 체계에 따라 최적이 보장되지 않는 해법입니다.</em>
                         </p>
                     </div>
                 </details>
@@ -1082,6 +869,26 @@ public class Item {
     <script src="../assets/js/code-copy.js"></script>
     <script src="../assets/js/visualization.js"></script>
     <script src="../assets/js/quiz.js"></script>
+    <script>
+        /* ===== 설명 그림(gf-fig) 실행 / 정지 버튼 ===== */
+        document.querySelectorAll(".gf-fig").forEach(function (fig) {
+            if (!fig.querySelector(".gf-a")) return;   // 움직이는 요소가 없는 그림은 제외
+            var ctrl = document.createElement("div");
+            ctrl.className = "gf-ctrl";
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "button";
+            btn.textContent = "▶ 실행";
+            btn.setAttribute("aria-pressed", "false");
+            btn.addEventListener("click", function () {
+                var playing = fig.classList.toggle("is-playing");
+                btn.textContent = playing ? "⏸ 정지" : "▶ 실행";
+                btn.setAttribute("aria-pressed", String(playing));
+            });
+            ctrl.appendChild(btn);
+            fig.insertBefore(ctrl, fig.firstChild);
+        });
+    </script>
     <script>
         /* ===== 확인 퀴즈 ===== */
         AlgoQuiz.init("#quiz-root", "greedy-algorithms", [
@@ -1153,19 +960,6 @@ public class Item {
                 q: "그리디 거스름돈에서 '이 동전을 쓰고 남은 금액'을 구하는 연산입니다. 빈칸에 들어갈 연산자를 쓰세요. remaining = remaining ____ coin;",
                 accept: ["%", "나머지"],
                 explain: "나머지 연산(%)으로 남은 금액을 구합니다. 몫(remaining / coin)은 이 동전의 사용 개수, 나머지(remaining % coin)는 다음으로 작은 동전이 맡을 금액입니다."
-            },
-            {
-                type: "debug",
-                q: "다음 코드는 0-1 배낭을 그리디로 채우려 하지만, 뒤에 들어갈 수 있는 물건이 있는데도 놓칩니다. 원인은 무엇인가요?",
-                code: "for (Item item : sorted) {\n    if (totalWeight + item.weight <= capacity) {\n        totalWeight += item.weight;\n        totalValue += item.value;\n    } else {\n        break;\n    }\n}",
-                choices: [
-                    "<= 대신 <를 써야 해서",
-                    "안 들어가는 물건을 만나면 break로 반복을 끝내, 뒤의 작은 물건을 검토하지 못해서",
-                    "정렬이 오름차순이라서",
-                    "totalValue를 먼저 더해야 해서"
-                ],
-                answer: 1,
-                explain: "안 들어가는 물건은 그 물건만 건너뛰어야 하는데 break가 담기 전체를 끝냅니다. 오류 2에서 본 것처럼 배낭 20g에서 50원(오류) 대신 110원이 나와야 합니다."
             },
             {
                 type: "think",

@@ -1229,22 +1229,32 @@
 .gf-card-h { font-size: 14px; font-weight: 700; }
 .gf-arrow { fill: none; stroke: var(--ink-faint); stroke-width: 2; }
 
-.gf-a {
+/* 재생 제어 — 기본은 정지(완성된 그림이 그대로 보임).
+   ▶ 실행 버튼이 .is-playing을 붙이면 처음부터 단계별로 나타난다. */
+.gf-a { opacity: 1; }
+
+.gf-fig.is-playing .gf-a {
     opacity: 0;
     animation-duration: 14s;
     animation-iteration-count: infinite;
     animation-timing-function: ease;
 }
 
-.gf-s1 { animation-name: gf-k1; }
-.gf-s2 { animation-name: gf-k2; }
-.gf-s3 { animation-name: gf-k3; }
-.gf-s4 { animation-name: gf-k4; }
-.gf-s5 { animation-name: gf-k5; }
-.gf-s6 { animation-name: gf-k6; }
-.gf-s7 { animation-name: gf-k7; }
-.gf-s8 { animation-name: gf-k8; }
-.gf-s9 { animation-name: gf-k9; }
+.gf-fig.is-playing .gf-s1 { animation-name: gf-k1; }
+.gf-fig.is-playing .gf-s2 { animation-name: gf-k2; }
+.gf-fig.is-playing .gf-s3 { animation-name: gf-k3; }
+.gf-fig.is-playing .gf-s4 { animation-name: gf-k4; }
+.gf-fig.is-playing .gf-s5 { animation-name: gf-k5; }
+.gf-fig.is-playing .gf-s6 { animation-name: gf-k6; }
+.gf-fig.is-playing .gf-s7 { animation-name: gf-k7; }
+.gf-fig.is-playing .gf-s8 { animation-name: gf-k8; }
+.gf-fig.is-playing .gf-s9 { animation-name: gf-k9; }
+
+.gf-ctrl {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
 
 @keyframes gf-k1 {
     0%, 11.4% { opacity: 0; transform: translateY(-10px); }
@@ -1293,9 +1303,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .gf-a { animation: none; opacity: 1; transform: none; }
+    .gf-fig.is-playing .gf-a { animation: none; opacity: 1; transform: none; }
+    .gf-ctrl { display: none; }
 }
 
 @media print {
-    .gf-a { animation: none; opacity: 1; transform: none; }
+    .gf-fig.is-playing .gf-a { animation: none; opacity: 1; transform: none; }
+    .gf-ctrl { display: none; }
 }

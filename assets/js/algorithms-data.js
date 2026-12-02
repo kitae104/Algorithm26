@@ -148,7 +148,7 @@ window.ALGORITHMS = [
         englishTitle: "Greedy Algorithms",
         category: "설계 기법",
         difficulty: "중급",
-        examples: 6,
+        examples: 4,
         language: "Java",
         description:
             "매 순간 최선을 선택하는 그리디 전략으로 거스름돈 주기와 0-1 배낭 채우기를 풀고 그리디가 최적이 아닌 사례를 검증합니다.",
